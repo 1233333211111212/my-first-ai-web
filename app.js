@@ -3,11 +3,51 @@
   "use strict";
 
   var SQUISHES_PER_BURST = 10;
+  var MEGA_SPLAT_CHANCE = 0.25;
   var INITIAL_NOTE = "Tap, click, or press Enter on the jelly.";
   var FLAVORS = [
-    { id: "strawberry", label: "Strawberry jelly" },
-    { id: "peach", label: "Peach jelly" },
-    { id: "matcha", label: "Matcha jelly" }
+    {
+      id: "strawberry",
+      label: "Strawberry jelly",
+      ring: "#ff9dbb",
+      colors: ["#ffd3e1", "#ffb3c9", "#ff6f9f", "#e83d82", "#ffd166", "#fff7ef"]
+    },
+    {
+      id: "peach",
+      label: "Peach jelly",
+      ring: "#ffc56d",
+      colors: ["#ffe8c2", "#ffc56d", "#ff9d4f", "#ef7a35", "#ffe08a", "#fff7ef"]
+    },
+    {
+      id: "matcha",
+      label: "Matcha jelly",
+      ring: "#9fe07b",
+      colors: ["#e7f9c9", "#abe37c", "#72ca70", "#3fa06b", "#fff7ef", "#d8f5b9"]
+    },
+    {
+      id: "chocolate",
+      label: "Chocolate jelly",
+      ring: "#d7a27a",
+      colors: ["#d7a27a", "#b97552", "#8b4f37", "#5c2b1d", "#fff1e2", "#e8c3a0"]
+    },
+    {
+      id: "blueberry",
+      label: "Blueberry jelly",
+      ring: "#8ec5ff",
+      colors: ["#d9ecff", "#8ec5ff", "#5a9bf8", "#3b5fd0", "#eef6ff", "#a8d4ff"]
+    },
+    {
+      id: "lemon",
+      label: "Lemon jelly",
+      ring: "#ffe56b",
+      colors: ["#fffbd8", "#ffe56b", "#ffd23f", "#f2b21c", "#fff7ef", "#fff0a0"]
+    },
+    {
+      id: "grape",
+      label: "Grape jelly",
+      ring: "#c38bff",
+      colors: ["#f0ddff", "#c38bff", "#9a5cf0", "#7136c8", "#f6ebff", "#d4b0ff"]
+    }
   ];
 
   var jelly = document.getElementById("jelly");
@@ -20,6 +60,10 @@
   var meterFill = document.getElementById("meter-fill");
   var meterPercent = document.getElementById("meter-percent");
   var burstLayer = document.getElementById("burst-layer");
+  var megaSplat = document.getElementById("mega-splat");
+  var splatLayer = document.getElementById("splat-canvas");
+  var wipeButton = document.getElementById("wipe-button");
+  var appMain = document.querySelector(".app");
 
   var totalSquishes = 0;
   var charge = 0;
@@ -28,9 +72,10 @@
   var shadowAnimation = null;
   var reducedTimer = null;
   var burstTimers = [];
+  var splatEntry = null;
+  var splatExit = null;
+  var splatClosing = false;
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  var PARTICLE_COLORS = ["#ff6f9f", "#ff8fb5", "#ffb3c9", "#ffd166", "#ffe08a", "#fff7ef", "#ff9db8"];
 
   var squishKeyframes = [
     { transform: "translateY(0) scale(1, 1) rotate(0deg)" },
@@ -151,7 +196,179 @@
     });
   }
 
-  function playBurst() {
+  function showMegaSplat(flavor) {
+    if (!megaSplat || !splatLayer) {
+      return;
+    }
+
+    if (splatExit) {
+      splatExit.cancel();
+      splatExit = null;
+    }
+    splatClosing = false;
+
+    var colors = flavor.colors;
+    megaSplat.style.setProperty("--goo-a", colors[0]);
+    megaSplat.style.setProperty("--goo-b", colors[1]);
+    megaSplat.style.setProperty("--goo-c", colors[2]);
+    megaSplat.style.setProperty("--goo-d", colors[3]);
+
+    splatLayer.replaceChildren();
+    megaSplat.hidden = false;
+    document.documentElement.classList.add("splat-active");
+    if (appMain) {
+      appMain.inert = true;
+    }
+
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    var shapes = [
+      "58% 42% 55% 45% / 48% 55% 45% 52%",
+      "45% 55% 62% 38% / 52% 44% 56% 48%",
+      "64% 36% 48% 52% / 42% 60% 40% 58%",
+      "50% 50% 42% 58% / 56% 46% 54% 44%"
+    ];
+    var quiet = reducedMotion.matches;
+
+    for (let i = 0; i < 30; i += 1) {
+      let blob = document.createElement("span");
+      blob.className = "goo-blob";
+      let cols = 6;
+      let rows = 5;
+      let col = i % cols;
+      let row = Math.floor(i / cols);
+      let x = ((col + 0.5) / cols) * vw + (Math.random() - 0.5) * vw * 0.16;
+      let y = ((row + 0.5) / rows) * vh + (Math.random() - 0.5) * vh * 0.16;
+      let size = Math.max(vw, vh) * (0.18 + Math.random() * 0.19);
+      let color = colors[Math.floor(Math.random() * colors.length)];
+      let rotation = (Math.random() - 0.5) * 180;
+      blob.style.left = x + "px";
+      blob.style.top = y + "px";
+      blob.style.width = size + "px";
+      blob.style.height = (size * (0.72 + Math.random() * 0.42)) + "px";
+      blob.style.background = "radial-gradient(circle at 32% 26%, rgba(255,255,255,0.5), rgba(255,255,255,0) 38%), " + color;
+      blob.style.borderRadius = shapes[Math.floor(Math.random() * shapes.length)];
+      blob.style.transform = "translate(-50%, -50%) rotate(" + rotation.toFixed(1) + "deg)";
+      splatLayer.appendChild(blob);
+
+      if (!quiet && typeof blob.animate === "function") {
+        blob.animate(
+          [
+            {
+              transform: "translate(-50%, -50%) translate(" + (vw * 0.5 - x).toFixed(1) + "px, " + (vh * 0.55 - y).toFixed(1) + "px) scale(0.05) rotate(0deg)",
+              opacity: 0.9
+            },
+            {
+              transform: "translate(-50%, -50%) translate(0px, 0px) scale(1.06) rotate(" + rotation.toFixed(1) + "deg)",
+              opacity: 1,
+              offset: 0.82
+            },
+            {
+              transform: "translate(-50%, -50%) translate(0px, 0px) scale(1) rotate(" + rotation.toFixed(1) + "deg)",
+              opacity: 1
+            }
+          ],
+          { duration: 520 + Math.random() * 420, easing: "cubic-bezier(0.16, 0.8, 0.28, 1)" }
+        );
+      }
+    }
+
+    for (let j = 0; j < 16; j += 1) {
+      let drip = document.createElement("span");
+      drip.className = "goo-drip";
+      let width = 30 + Math.random() * 70;
+      let height = vh * (0.16 + Math.random() * 0.42);
+      let x = Math.random() * (vw + 80) - 40;
+      let color = colors[Math.floor(Math.random() * colors.length)];
+      let colorDeep = colors[Math.floor(Math.random() * 3)];
+      drip.style.left = x + "px";
+      drip.style.top = "-12px";
+      drip.style.width = width + "px";
+      drip.style.height = height + "px";
+      drip.style.background = "linear-gradient(180deg, " + color + ", " + colorDeep + ")";
+      splatLayer.appendChild(drip);
+
+      if (!quiet && typeof drip.animate === "function") {
+        drip.animate(
+          [
+            { transform: "scaleY(0.05)", opacity: 0.2 },
+            { transform: "scaleY(1.04)", opacity: 1, offset: 0.85 },
+            { transform: "scaleY(1)", opacity: 1 }
+          ],
+          { duration: 650 + Math.random() * 500, easing: "cubic-bezier(0.2, 0.8, 0.3, 1)" }
+        );
+      }
+    }
+
+    if (!quiet && typeof megaSplat.animate === "function") {
+      if (splatEntry) {
+        splatEntry.cancel();
+      }
+      splatEntry = megaSplat.animate(
+        [
+          { clipPath: "circle(0% at 50% 55%)" },
+          { clipPath: "circle(150% at 50% 55%)" }
+        ],
+        { duration: 520, easing: "cubic-bezier(0.2, 0.8, 0.3, 1)" }
+      );
+    }
+
+    if (wipeButton) {
+      wipeButton.focus({ preventScroll: true });
+    }
+  }
+
+  function hideMegaSplat(immediate) {
+    if (!megaSplat || megaSplat.hidden) {
+      return;
+    }
+    if (splatClosing && !immediate) {
+      return;
+    }
+
+    if (splatEntry) {
+      splatEntry.cancel();
+      splatEntry = null;
+    }
+    if (splatExit) {
+      splatExit.onfinish = null;
+      splatExit.cancel();
+      splatExit = null;
+    }
+    splatClosing = true;
+
+    function finish() {
+      megaSplat.hidden = true;
+      splatLayer.replaceChildren();
+      splatClosing = false;
+      document.documentElement.classList.remove("splat-active");
+      if (appMain) {
+        appMain.inert = false;
+      }
+      if (wipeButton && document.activeElement === wipeButton) {
+        wipeButton.blur();
+      }
+    }
+
+    if (immediate || reducedMotion.matches || typeof megaSplat.animate !== "function") {
+      finish();
+      return;
+    }
+
+    splatExit = megaSplat.animate(
+      [
+        { opacity: 1, transform: "scale(1)" },
+        { opacity: 0, transform: "scale(1.04)" }
+      ],
+      { duration: 300, easing: "ease-out", fill: "forwards" }
+    );
+    splatExit.onfinish = finish;
+    splatExit.oncancel = function () {
+      splatClosing = false;
+    };
+  }
+
+  function playBurst(burstFlavor, isMega) {
     stopCurrentAnimations();
     jelly.classList.add("is-squished");
 
@@ -160,6 +377,9 @@
       reducedTimer = window.setTimeout(function () {
         reducedTimer = null;
         jelly.classList.remove("is-squished");
+        if (isMega) {
+          showMegaSplat(burstFlavor);
+        }
       }, 220);
       return;
     }
@@ -188,20 +408,24 @@
 
     var timer = window.setTimeout(function () {
       burstTimers = burstTimers.filter(function (item) { return item !== timer; });
-      spawnBurst();
+      spawnBurst(burstFlavor, isMega);
     }, 230);
     burstTimers.push(timer);
   }
 
-  function spawnBurst() {
+  function spawnBurst(burstFlavor, isMega) {
     if (!burstLayer) {
       return;
     }
 
     advanceFlavor();
+    if (isMega) {
+      showMegaSplat(burstFlavor);
+    }
 
     var centerX = jelly.offsetLeft + jelly.offsetWidth / 2;
     var centerY = jelly.offsetTop + jelly.offsetHeight * 0.52;
+    var colors = burstFlavor.colors;
 
     var ring = document.createElement("span");
     ring.className = "burst-ring";
@@ -211,6 +435,7 @@
     ring.style.height = "110px";
     ring.style.marginLeft = "-55px";
     ring.style.marginTop = "-55px";
+    ring.style.borderColor = burstFlavor.ring;
     burstLayer.appendChild(ring);
     var ringAnimation = ring.animate(
       [
@@ -227,7 +452,7 @@
       drop.className = "droplet";
 
       var size = 8 + Math.random() * 15;
-      var color = PARTICLE_COLORS[Math.floor(Math.random() * PARTICLE_COLORS.length)];
+      var color = colors[Math.floor(Math.random() * colors.length)];
       var shape = Math.random();
       var radius = shape < 0.45 ? "50%" : (shape < 0.8 ? "50% 50% 50% 18%" : "34%");
       drop.style.left = centerX + "px";
@@ -296,8 +521,12 @@
     popCounter();
 
     if (willBurst) {
-      noteEl.textContent = "Pop! The jelly burst into droplets and bounced right back.";
-      playBurst();
+      var burstFlavor = FLAVORS[flavorIndex];
+      var isMega = Math.random() < MEGA_SPLAT_CHANCE;
+      noteEl.textContent = isMega
+        ? "MEGA SPLAT! That one went everywhere — wipe the screen to meet your new jelly."
+        : "Pop! The jelly burst into droplets and bounced right back.";
+      playBurst(burstFlavor, isMega);
     } else {
       noteEl.textContent = "Squish! The jelly wobbled back into shape.";
       playSquish();
@@ -308,6 +537,7 @@
     stopCurrentAnimations();
     jelly.classList.remove("is-squished");
     clearBursts();
+    hideMegaSplat(true);
     totalSquishes = 0;
     charge = 0;
     countEl.textContent = "0";
@@ -318,6 +548,16 @@
 
   jelly.addEventListener("click", handleSquish);
   resetButton.addEventListener("click", resetEverything);
+  if (megaSplat) {
+    megaSplat.addEventListener("click", function () {
+      hideMegaSplat(false);
+    });
+  }
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && megaSplat && !megaSplat.hidden) {
+      hideMegaSplat(false);
+    }
+  });
 
   updateMeter();
   applyFlavor(0);

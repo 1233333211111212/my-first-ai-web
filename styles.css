@@ -309,6 +309,8 @@ h1 span {
   --jelly-drop: rgba(163, 34, 91, 0.52);
   --jelly-ink: #4a1730;
   --jelly-cheek: rgba(255, 226, 236, 0.62);
+  --jelly-glint: rgba(255, 255, 255, 0.9);
+  --jelly-mouth-fill: rgba(74, 23, 48, 0.14);
   position: relative;
   z-index: 2;
   display: block;
@@ -358,6 +360,52 @@ h1 span {
   --jelly-drop: rgba(26, 124, 72, 0.42);
   --jelly-ink: #173d2d;
   --jelly-cheek: rgba(244, 255, 226, 0.58);
+}
+
+.jelly[data-flavor="chocolate"] {
+  --jelly-top: #d7a27a;
+  --jelly-mid: #b97552;
+  --jelly-deep: #8b4f37;
+  --jelly-deepest: #5c2b1d;
+  --jelly-inset: rgba(58, 24, 14, 0.36);
+  --jelly-drop: rgba(78, 36, 20, 0.52);
+  --jelly-ink: #fff1e2;
+  --jelly-cheek: rgba(255, 214, 188, 0.48);
+  --jelly-glint: rgba(92, 43, 24, 0.55);
+  --jelly-mouth-fill: rgba(255, 241, 226, 0.16);
+}
+
+.jelly[data-flavor="blueberry"] {
+  --jelly-top: #b7d8ff;
+  --jelly-mid: #7cb6ff;
+  --jelly-deep: #4b8df5;
+  --jelly-deepest: #3b5fd0;
+  --jelly-inset: rgba(24, 48, 150, 0.28);
+  --jelly-drop: rgba(38, 68, 170, 0.48);
+  --jelly-ink: #18224d;
+  --jelly-cheek: rgba(219, 237, 255, 0.58);
+}
+
+.jelly[data-flavor="lemon"] {
+  --jelly-top: #fff6b0;
+  --jelly-mid: #ffe56b;
+  --jelly-deep: #ffd23f;
+  --jelly-deepest: #f2b21c;
+  --jelly-inset: rgba(190, 120, 10, 0.24);
+  --jelly-drop: rgba(189, 128, 16, 0.42);
+  --jelly-ink: #4b2a10;
+  --jelly-cheek: rgba(255, 250, 214, 0.7);
+}
+
+.jelly[data-flavor="grape"] {
+  --jelly-top: #e3c2ff;
+  --jelly-mid: #c38bff;
+  --jelly-deep: #9a5cf0;
+  --jelly-deepest: #7136c8;
+  --jelly-inset: rgba(72, 24, 150, 0.28);
+  --jelly-drop: rgba(92, 42, 170, 0.46);
+  --jelly-ink: #2e174d;
+  --jelly-cheek: rgba(244, 226, 255, 0.55);
 }
 
 .jelly:focus-visible {
@@ -483,7 +531,7 @@ h1 span {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--jelly-glint);
 }
 
 .eye-left {
@@ -539,7 +587,7 @@ h1 span {
   height: 17px;
   border: 3.5px solid var(--jelly-ink);
   border-radius: 50%;
-  background: rgba(74, 23, 48, 0.14);
+  background: var(--jelly-mouth-fill);
 }
 
 .burst-layer {
@@ -629,6 +677,159 @@ h1 span {
   outline-offset: 4px;
 }
 
+.mega-splat[hidden] {
+  display: none;
+}
+
+.mega-splat {
+  --goo-a: #ffd3e1;
+  --goo-b: #ffb3c9;
+  --goo-c: #ff6f9f;
+  --goo-d: #e83d82;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: hidden;
+  cursor: pointer;
+  background:
+    radial-gradient(ellipse at 18% 18%, rgba(255, 255, 255, 0.28), transparent 40%),
+    radial-gradient(ellipse at 82% 78%, rgba(0, 0, 0, 0.1), transparent 48%),
+    linear-gradient(140deg, var(--goo-a) 0%, var(--goo-b) 28%, var(--goo-c) 65%, var(--goo-d) 100%);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.splat-active,
+html.splat-active body {
+  overflow: hidden;
+}
+
+.splat-canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.goo-blob {
+  position: absolute;
+  display: block;
+  opacity: 0.96;
+  pointer-events: none;
+  will-change: transform, opacity;
+  box-shadow:
+    inset -18px -24px 36px rgba(70, 18, 40, 0.16),
+    inset 16px 18px 28px rgba(255, 255, 255, 0.32),
+    0 12px 26px rgba(70, 18, 40, 0.1);
+}
+
+.goo-drip {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  border-radius: 0 0 999px 999px;
+  transform-origin: top center;
+  will-change: transform, opacity;
+  box-shadow:
+    inset -8px 0 12px rgba(70, 18, 40, 0.12),
+    inset 8px 0 12px rgba(255, 255, 255, 0.26),
+    0 8px 16px rgba(70, 18, 40, 0.14);
+}
+
+.splat-message {
+  position: relative;
+  z-index: 5;
+  width: min(100%, 540px);
+  padding: 36px 34px 32px;
+  text-align: center;
+  cursor: default;
+  background: rgba(255, 252, 247, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 36px;
+  box-shadow:
+    0 34px 80px rgba(60, 20, 40, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transform: rotate(-2deg);
+  animation: splat-card-in 0.55s 0.12s both cubic-bezier(0.18, 0.9, 0.3, 1.15);
+}
+
+.splat-kicker {
+  margin: 0;
+  color: var(--berry-700);
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 4.8rem);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  text-shadow: 0 3px 0 rgba(255, 255, 255, 0.88);
+}
+
+.splat-message h2 {
+  margin: 14px 0 8px;
+  color: var(--berry-900);
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.8vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.splat-message p:not(.splat-kicker) {
+  margin: 0 auto;
+  max-width: 38ch;
+  color: var(--berry-700);
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
+
+.wipe-button {
+  appearance: none;
+  -webkit-appearance: none;
+  margin-top: 22px;
+  padding: 14px 28px;
+  color: #ffffff;
+  background: var(--berry-900);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 12px 24px -10px rgba(74, 23, 48, 0.55);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, transform 0.14s ease, box-shadow 0.15s ease;
+}
+
+.wipe-button:hover {
+  background: var(--berry-700);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 28px -10px rgba(74, 23, 48, 0.6);
+}
+
+.wipe-button:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 8px 16px -10px rgba(74, 23, 48, 0.5);
+}
+
+.wipe-button:focus-visible {
+  outline: 4px solid #4f46e5;
+  outline-offset: 4px;
+}
+
+@keyframes splat-card-in {
+  from {
+    opacity: 0;
+    transform: rotate(-5deg) scale(0.8) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-2deg) scale(1) translateY(0);
+  }
+}
+
 .footnote {
   margin: 16px 0 0;
   color: var(--berry-600);
@@ -706,6 +907,19 @@ h1 span {
     margin-top: 20px;
     font-size: 0.9rem;
   }
+
+  .mega-splat {
+    padding: 16px;
+  }
+
+  .splat-message {
+    padding: 30px 22px 26px;
+    border-radius: 30px;
+  }
+
+  .splat-kicker {
+    font-size: clamp(2.6rem, 14vw, 3.8rem);
+  }
 }
 
 @media (max-height: 760px) and (min-width: 561px) {
@@ -732,5 +946,9 @@ h1 span {
   .mouth,
   .meter-fill {
     transition: none;
+  }
+
+  .splat-message {
+    animation: none;
   }
 }

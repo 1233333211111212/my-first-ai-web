@@ -1,5 +1,7 @@
 # Project Notes — Problem 1.1: Squishy Break
 
+> **Record note:** Sections 1–7 below are the original assignment record, frozen with the code at tag `final-checked` (`cc979be`) and kept as submitted. After the assignment was completed, the student asked for extra just-for-fun features. Those later changes are recorded separately in section 8.
+
 ## 1. My idea, before looking at the teacher's examples
 
 My own idea was a **stress-relief squishy page**: a cute character sits on the screen, and I can click or tap it to squish it, like a little squishy toy. I wanted it to feel satisfying — something I would actually open and play with when I need a short break.
@@ -145,3 +147,26 @@ The first comprehensive run had 38 passed / 5 failed assertions; 4 of the 5 came
 - `exercise-1.2-record.md` — repository, commit and PR links, local-update evidence, one prompt–execution–check record, commit/push/pull explanations.
 - `README.md` — purpose, features, live URL, controls, limitations, credits and milestone history.
 - `evidence/` — setup screenshots, working-page screenshots and project screenshots; no credentials.
+
+## 8. Post-submission addendum — seven flavours and MEGA SPLAT
+
+This section is **not** part of the original graded milestone record above. The student said the homework was done and asked, as a fun extension, to add chocolate and other flavours, plus a certain probability that a burst would explode and cover the whole screen in goo.
+
+### What was added
+
+1. **Four new flavours, seven total.** The cycle is now Strawberry → Peach → Matcha → Chocolate → Blueberry → Lemon → Grape → Strawberry. Every flavour has an original CSS colour theme, a readable face with appropriate contrast (Chocolate uses cream-coloured eyes and smile), a matching label, and its own burst-droplet and ring colours. Reset returns to Strawberry.
+2. **MEGA SPLAT event at 25% per burst.** When a ten-squish burst occurs, the page draws one random number and compares it with `0.25`. In the normal outcome (75%) the existing small droplet burst plays. In the MEGA SPLAT outcome (25%) the old flavour's colours are sprayed as a fixed full-viewport overlay of 30 large glossy goo blobs plus 16 drips, expanding outward from the jelly area. A tilted cream card announces "MEGA SPLAT! The jelly went everywhere!" with a **Wipe it clean** button. The jelly still advances to the next flavour behind the mess, the Squishes counter still increases by one, and the Jiggle meter still resets for the next burst. Clicking anywhere on the overlay, activating **Wipe it clean**, or pressing **Esc** fades the goo away and unlocks the page. The background page is marked `inert` while the alert dialog is open, focus moves to **Wipe it clean**, and focus is cleared from the hidden button after wiping. Reduced-motion mode skips the big animations/particles and shows the static cover/message instead.
+3. **Updated documentation and evidence.** README, this addendum, and new screenshots are committed after `c471df1` and tagged `v2-splat`.
+
+### Extra checks actually run (30 December 2026, Microsoft Edge 159.0.4402.78)
+
+- **Original regression suite re-run:** **52 passed, 0 failed, 0 runtime errors**. For deterministic old checks, the test harness overrides `Math.random` only while the burst click is dispatched: `0.99` forces the normal outcome, and the real random function is restored immediately for natural droplet variety. The suite also asserts the overlay stays hidden on normal bursts.
+- **New-feature suite:** **17 passed, 0 failed, 0 runtime errors**. Outcomes are forced only in the test harness (`0` = mega, `0.99` = normal); production code still uses 25% randomness.
+  - Seven-flavour cycle: after bursts at counts 10, 20, 30, 50, 60 and 70 the labels/flavours were Peach, Matcha, Chocolate, Blueberry (after the mega burst), Lemon, Grape, and back to Strawberry respectively; each non-mega burst returned cleanly with no hidden overlay.
+  - Forced MEGA SPLAT on the Chocolate burst at count 40: overlay active; `#mega-splat` fixed rectangle exactly `0,0,1280×900`; 30 `.goo-blob` and 16 `.goo-drip` elements; card title "The jelly went everywhere!", kicker "MEGA SPLAT!"; Wipe button visible and focused; page `inert=true`; HTML has `splat-active`; underlying new label is Blueberry; count 40, meter 0%.
+  - Actual mouse click on **Wipe it clean**: overlay hidden, 0 goo elements, page inert false, overlay class removed, all particles/rings/animations settled, Blueberry jelly fully visible and usable, count/meter preserved.
+  - Second forced MEGA SPLAT on a Strawberry burst: count 80, overlay active, new flavour Peach; real Esc keypress closed it after the fade, overlay hidden, goo 0, inert false, page usable.
+  - Screenshots inspected: `evidence/project-mega-chocolate-splat.png`, `evidence/project-chocolate-jelly.png`, `evidence/project-blueberry-jelly.png`, `evidence/project-lemon-jelly.png`, `evidence/project-grape-jelly.png`.
+- **Final online verification:** after pushing and waiting for GitHub Pages, the live URL was opened in Edge and the new-feature suite was run against the deployed site. The final results are stored in `evidence/project-live-v2-check-results.json`, with live screenshots in `evidence/`. (See README for the summary.)
+
+No new application bug was found in these two update suites. The old assignment bug record in section 5 remains unchanged and is not rewritten.
