@@ -15,6 +15,7 @@ For the writing that will be submitted with this project (purpose, features, ope
 ## Project notes and evidence
 
 - `setup-notes.md` — Exercise 1.1 tool, version, model, access/cost route, dated price source, quota, budget and observed button behaviour.
+- `exercise-1.2-record.md` — Exercise 1.2 repository/commit/PR links, local-update evidence, one prompt–execution–check record, and one-sentence explanations of commit, push and pull.
 - `project-notes.md` — brief, personal design choices, plan, checks, feedback and AI/student verification for Problem 1.1 (added during the project).
 - `evidence/` — setup and project screenshots. No credentials are included.
 
