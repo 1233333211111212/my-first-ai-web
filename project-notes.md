@@ -50,13 +50,13 @@ The student approved this plan before implementation began:
 |---|---|---|---|
 | Milestone 1 — first playable version | `a5e0ba7` | `index.html`, `styles.css`, `app.js`: original strawberry jelly, squash-and-bounce animation, face reaction, counter | Edge test: initial count 0; first click count 1 with running animation and squished face; animation settled; second click count 2; no runtime errors |
 | Milestone 2 — feature improvement | `b42cee2` | Added Jiggle meter, 10-squish burst with 18 droplets and ring, Reset button, live project screenshots | First full run found a real particle-cleanup bug (below); fixed; second full run passed 43/43 |
-| Milestone 3 — checked final version | Latest `main` commit, tagged `final-checked` | Added Strawberry → Peach → Matcha flavour rotation from real feedback; added original SVG favicon to fix live 404; final README/project notes/evidence | Final run passed 49/49 with 0 script errors; published live URL re-opened and checked |
+| Milestone 3 — checked final version | `cc979be`, tagged `final-checked` | Added Strawberry → Peach → Matcha flavour rotation from real feedback; added original SVG favicon to fix live 404; final README/project notes/evidence | Final run passed 49/49 with 0 script errors; published live URL re-opened and checked |
 
 All commits above are real changes on `main`; no empty commits were manufactured. The repository also keeps the earlier Exercise 1.2 history (`f2b7a62`, `deb8e9b`, merge `1be9a3b`, record `6dbab83`).
 
 ## 4. Expected-versus-actual checks
 
-**Test environment:** Microsoft Edge `159.0.4402.78`, final local `index.html` loaded through `file://` in a separate headless Edge profile. Mouse checks used real CDP mouse pressed/released events at the jelly/reset button positions. The keyboard check used a real Enter keyDown/keyUp after focusing the jelly button. The script read values back from the live DOM after each action and captured screenshots. Final automated run on 30 December 2026: **49 passed, 0 failed, 0 runtime errors**. Raw result: `evidence/project-check-results.json`.
+**Test environment:** Microsoft Edge `159.0.4402.78`, final local `index.html` loaded through `file://` in a separate headless Edge profile. Mouse checks used real CDP mouse pressed/released events at the jelly/reset button positions. The keyboard check used a real Enter keyDown/keyUp after focusing the jelly button. The script read values back from the live DOM after each action and captured screenshots. Final automated run on 30 December 2026: **49 passed, 0 failed, 0 runtime errors**. Raw result: `evidence/project-check-results.json`. The final published site was then opened in Edge for the online check in section D; raw result: `evidence/project-live-check-results.json`.
 
 ### A. Normal use
 
@@ -90,6 +90,20 @@ There is also a reduced-motion branch in `app.js` (`prefers-reduced-motion`) tha
 | Click twice (count 2, meter 20%), then **refresh the page** | Version 1 does not save progress: a fresh initial state returns; no leftover particles; default Strawberry | Before refresh: count `2`, `20%`. After reload: count `0`, `0%`, initial prompt, flavour `strawberry`, opacity 1, particles 0, `faceSquished=false` |
 
 Screenshot after Reset: `evidence/project-reset.png`; mobile screenshots: `evidence/project-mobile.png`, `evidence/project-mobile-squish.png`.
+
+### D. Final published GitHub Pages check (online, in Edge)
+
+After Milestone 3 (`cc979be`) was pushed, GitHub Pages served the updated files. The public URL https://1233333211111212.github.io/my-first-ai-web/ was opened in Microsoft Edge `159.0.4402.78` with a fresh browser profile and real mouse events.
+
+| Step on the live URL | Actual result |
+|---|---|
+| Load page | Title "Squishy Break — A Tiny Jelly Break", state loaded, count 0, meter 0%, Strawberry jelly, Reset visible; loaded same-origin `styles.css`, `app.js` and `favicon.svg`; console/resource errors `0` (the earlier favicon 404 is gone) |
+| Click jelly once | Count `1`, meter `10%`, prompt "Squish! The jelly wobbled back into shape.", animation ran and later settled, still Strawberry jelly |
+| Click nine more times so the 10th total squish bursts | During burst: count `10`, meter `0%`, flavour/label `peach`/`Peach jelly`, `18` droplets present, jelly mid-burst at opacity `0`, prompt "Pop! The jelly burst into droplets and bounced right back." |
+| Wait about 1.15 s | Jelly fully visible again (opacity `1`), droplets `0`, flavour/label still `peach`/`Peach jelly`, count remains `10` |
+| Click **Reset jelly** | Count `0`, meter `0%`, flavour/label `strawberry`/`Strawberry jelly`, particles `0`, jelly visible, prompt "Tap, click, or press Enter on the jelly." |
+
+Live screenshots: `evidence/project-live-page-burst.png` (online burst) and `evidence/project-live-page.png` (online page after Reset). The small documentation-only commit after `cc979be` records this live evidence; the page code is the code tagged `final-checked`.
 
 ## 5. Real issues found and fixes (honest revision record)
 

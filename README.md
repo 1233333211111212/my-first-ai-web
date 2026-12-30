@@ -91,6 +91,8 @@ The repository keeps the earlier exercise work in its history. The Problem 1.1 p
 |---|---|---|
 | Milestone 1 — first playable version | `a5e0ba7` | Original strawberry jelly with squish animation, face reaction and squish counter; tested in Edge |
 | Milestone 2 — feature improvement | `b42cee2` | Added Jiggle meter, pop/burst effect with droplets, Reset button; fixed stray-particle cleanup; comprehensive checks passed |
-| Milestone 3 — checked final version | See the latest commit on `main` tagged `final-checked` | Added flavour rotation from peer feedback, original favicon fix for live 404, final documentation and evidence; re-tested 49/49. This is the version published to GitHub Pages. |
+| Milestone 3 — checked final version | `cc979be` (tagged `final-checked`) | Added flavour rotation from peer feedback, original favicon fix for live 404, final documentation and evidence; re-tested 49/49. This is the version published to GitHub Pages. |
+
+The final published build was opened in Edge after deployment: it loaded `styles.css`, `app.js` and `favicon.svg` successfully, showed no console errors, and passed the live squish → burst into a new Peach jelly → Reset back to Strawberry behaviour. A later documentation-only commit records that live verification in `project-notes.md` and `evidence/project-live-check-results.json`; the page code is the Milestone 3 code tagged `final-checked`.
 
 Earlier history includes the Exercise 1.1 practice page commit `f2b7a62`, the reviewed/merged Exercise 1.2 reset-button feature `deb8e9b` via PR #1 merge commit `1be9a3b`, and the evidence record `6dbab83`. These are real commits, not manufactured empty milestones.

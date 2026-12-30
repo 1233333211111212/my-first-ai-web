@@ -1,0 +1,142 @@
+﻿{
+    "initial":  {
+                    "url":  "https://1233333211111212.github.io/my-first-ai-web/",
+                    "title":  "Squishy Break — A Tiny Jelly Break",
+                    "readyState":  "complete",
+                    "count":  "0",
+                    "percent":  "0%",
+                    "prompt":  "Tap, click, or press Enter on the jelly.",
+                    "flavor":  "strawberry",
+                    "flavorLabel":  "Strawberry jelly",
+                    "particles":  0,
+                    "jellyOpacity":  "1",
+                    "faceSquished":  false,
+                    "runningAnimations":  0,
+                    "resetVisible":  true,
+                    "resources":  [
+                                      "https://1233333211111212.github.io/my-first-ai-web/styles.css",
+                                      "https://1233333211111212.github.io/my-first-ai-web/app.js",
+                                      "https://1233333211111212.github.io/my-first-ai-web/favicon.svg"
+                                  ]
+                },
+    "steps":  [
+                  {
+                      "action":  "live page: click jelly",
+                      "state":  {
+                                    "url":  "https://1233333211111212.github.io/my-first-ai-web/",
+                                    "title":  "Squishy Break — A Tiny Jelly Break",
+                                    "readyState":  "complete",
+                                    "count":  "1",
+                                    "percent":  "10%",
+                                    "prompt":  "Squish! The jelly wobbled back into shape.",
+                                    "flavor":  "strawberry",
+                                    "flavorLabel":  "Strawberry jelly",
+                                    "particles":  0,
+                                    "jellyOpacity":  "1",
+                                    "faceSquished":  true,
+                                    "runningAnimations":  1,
+                                    "resetVisible":  true,
+                                    "resources":  [
+                                                      "https://1233333211111212.github.io/my-first-ai-web/styles.css",
+                                                      "https://1233333211111212.github.io/my-first-ai-web/app.js",
+                                                      "https://1233333211111212.github.io/my-first-ai-web/favicon.svg"
+                                                  ]
+                                }
+                  },
+                  {
+                      "action":  "live page: after squish settles",
+                      "state":  {
+                                    "url":  "https://1233333211111212.github.io/my-first-ai-web/",
+                                    "title":  "Squishy Break — A Tiny Jelly Break",
+                                    "readyState":  "complete",
+                                    "count":  "1",
+                                    "percent":  "10%",
+                                    "prompt":  "Squish! The jelly wobbled back into shape.",
+                                    "flavor":  "strawberry",
+                                    "flavorLabel":  "Strawberry jelly",
+                                    "particles":  0,
+                                    "jellyOpacity":  "1",
+                                    "faceSquished":  false,
+                                    "runningAnimations":  0,
+                                    "resetVisible":  true,
+                                    "resources":  [
+                                                      "https://1233333211111212.github.io/my-first-ai-web/styles.css",
+                                                      "https://1233333211111212.github.io/my-first-ai-web/app.js",
+                                                      "https://1233333211111212.github.io/my-first-ai-web/favicon.svg"
+                                                  ]
+                                }
+                  },
+                  {
+                      "action":  "live page: 10th total squish during burst",
+                      "state":  {
+                                    "url":  "https://1233333211111212.github.io/my-first-ai-web/",
+                                    "title":  "Squishy Break — A Tiny Jelly Break",
+                                    "readyState":  "complete",
+                                    "count":  "10",
+                                    "percent":  "0%",
+                                    "prompt":  "Pop! The jelly burst into droplets and bounced right back.",
+                                    "flavor":  "peach",
+                                    "flavorLabel":  "Peach jelly",
+                                    "particles":  18,
+                                    "jellyOpacity":  "0",
+                                    "faceSquished":  true,
+                                    "runningAnimations":  1,
+                                    "resetVisible":  true,
+                                    "resources":  [
+                                                      "https://1233333211111212.github.io/my-first-ai-web/styles.css",
+                                                      "https://1233333211111212.github.io/my-first-ai-web/app.js",
+                                                      "https://1233333211111212.github.io/my-first-ai-web/favicon.svg"
+                                                  ]
+                                }
+                  },
+                  {
+                      "action":  "live page: after burst settles (new flavour)",
+                      "state":  {
+                                    "url":  "https://1233333211111212.github.io/my-first-ai-web/",
+                                    "title":  "Squishy Break — A Tiny Jelly Break",
+                                    "readyState":  "complete",
+                                    "count":  "10",
+                                    "percent":  "0%",
+                                    "prompt":  "Pop! The jelly burst into droplets and bounced right back.",
+                                    "flavor":  "peach",
+                                    "flavorLabel":  "Peach jelly",
+                                    "particles":  0,
+                                    "jellyOpacity":  "1",
+                                    "faceSquished":  false,
+                                    "runningAnimations":  0,
+                                    "resetVisible":  true,
+                                    "resources":  [
+                                                      "https://1233333211111212.github.io/my-first-ai-web/styles.css",
+                                                      "https://1233333211111212.github.io/my-first-ai-web/app.js",
+                                                      "https://1233333211111212.github.io/my-first-ai-web/favicon.svg"
+                                                  ]
+                                }
+                  },
+                  {
+                      "action":  "live page: click Reset jelly",
+                      "state":  {
+                                    "url":  "https://1233333211111212.github.io/my-first-ai-web/",
+                                    "title":  "Squishy Break — A Tiny Jelly Break",
+                                    "readyState":  "complete",
+                                    "count":  "0",
+                                    "percent":  "0%",
+                                    "prompt":  "Tap, click, or press Enter on the jelly.",
+                                    "flavor":  "strawberry",
+                                    "flavorLabel":  "Strawberry jelly",
+                                    "particles":  0,
+                                    "jellyOpacity":  "1",
+                                    "faceSquished":  false,
+                                    "runningAnimations":  0,
+                                    "resetVisible":  true,
+                                    "resources":  [
+                                                      "https://1233333211111212.github.io/my-first-ai-web/styles.css",
+                                                      "https://1233333211111212.github.io/my-first-ai-web/app.js",
+                                                      "https://1233333211111212.github.io/my-first-ai-web/favicon.svg"
+                                                  ]
+                                }
+                  }
+              ],
+    "errors":  [
+
+               ]
+}
