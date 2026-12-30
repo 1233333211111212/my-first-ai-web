@@ -7,7 +7,7 @@ My first AI-built web project for Homework 01 — Mathematical Modeling (AI Agen
 `index.html` is the tiny practice page built with AI for Exercise 1.1. It is deliberately separate from the larger Problem 1.1 project, which will be built in this repository in later milestones.
 
 - **Purpose:** prove that the AI agent can create a working local page and that the button really changes a visible message.
-- **Controls:** click the **"Click me to change the message"** button. The first click changes the message; later clicks also show the click count.
+- **Controls:** click the **"Click me to change the message"** button. The first click changes the message; later clicks also show the click count. Click **"Reset message"** to return to the original untouched state and restart the count.
 - **Opening:** double-click `index.html`, or open it in Microsoft Edge with File → Open. It needs no server, build step, login or API key.
 
 For the writing that will be submitted with this project (purpose, features, opening/live URL, controls, limitations and asset credits), see the sections below. They will be updated as the Problem 1.1 project grows.

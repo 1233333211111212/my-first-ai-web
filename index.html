@@ -115,6 +115,28 @@
       outline-offset: 3px;
     }
 
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    button.secondary {
+      color: var(--accent-dark);
+      background: #eef0ff;
+      border: 2px solid #c7c9ff;
+      box-shadow: none;
+    }
+
+    button.secondary:hover {
+      background: #e0e3ff;
+    }
+
+    button.secondary:active {
+      box-shadow: none;
+    }
+
     .hint {
       margin: 22px 0 0;
       font-size: 0.88rem;
@@ -130,7 +152,10 @@
 
     <p id="message" role="status" aria-live="polite">The button has not been clicked yet.</p>
 
-    <button id="change-button" type="button">Click me to change the message</button>
+    <div class="actions">
+      <button id="change-button" type="button">Click me to change the message</button>
+      <button id="reset-button" type="button" class="secondary">Reset message</button>
+    </div>
 
     <p class="hint">Everything on this page works offline.</p>
   </main>
@@ -138,7 +163,9 @@
   <script>
     (function () {
       var button = document.getElementById("change-button");
+      var resetButton = document.getElementById("reset-button");
       var message = document.getElementById("message");
+      var initialMessage = message.textContent;
       var clicks = 0;
 
       button.addEventListener("click", function () {
@@ -149,6 +176,12 @@
           message.textContent = "You clicked " + clicks + " times. The message is still responding!";
         }
         message.classList.add("changed");
+      });
+
+      resetButton.addEventListener("click", function () {
+        clicks = 0;
+        message.textContent = initialMessage;
+        message.classList.remove("changed");
       });
     })();
   </script>
