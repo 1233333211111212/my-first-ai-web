@@ -1,0 +1,440 @@
+﻿{
+    "summary":  {
+                    "passed":  17,
+                    "failed":  0,
+                    "total":  17
+                },
+    "assertions":  [
+                       {
+                           "check":  "Fresh page starts as Strawberry at zero",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Burst 1 swaps Strawberry to Peach",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Burst 2 swaps Peach to Matcha",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Burst 3 adds Chocolate jelly",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Forced mega outcome triggers on the Chocolate burst",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Mega prompt and overlay dialog are active",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Goo blobs and drips cover the whole viewport",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Overlay message, wipe button and focus are present",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Page behind overlay is inert and locked",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Wiping hides the overlay and clears all goo",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "After wiping, the new Blueberry jelly is visible and usable",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "All transient particles settled behind the overlay",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Burst 5 adds Lemon jelly",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Burst 6 adds Grape jelly",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Burst 7 returns the cycle to Strawberry",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "A second forced mega event starts from Strawberry and advances to Peach",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Escape wipes the overlay and restores the page",
+                           "pass":  true,
+                           "detail":  ""
+                       }
+                   ],
+    "snapshots":  {
+                      "initial":  {
+                                      "count":  "0",
+                                      "percent":  "0%",
+                                      "prompt":  "Tap, click, or press Enter on the jelly.",
+                                      "flavor":  "strawberry",
+                                      "flavorLabel":  "Strawberry jelly",
+                                      "particles":  0,
+                                      "rings":  0,
+                                      "jellyAnimations":  0,
+                                      "jellyOpacity":  "1",
+                                      "faceSquished":  false,
+                                      "megaHidden":  true,
+                                      "gooBlobs":  0,
+                                      "gooDrips":  0,
+                                      "overlayRect":  {
+                                                          "x":  0,
+                                                          "y":  0,
+                                                          "w":  0,
+                                                          "h":  0
+                                                      },
+                                      "overlayDisplay":  "none",
+                                      "overlayOpacity":  "1",
+                                      "appInert":  false,
+                                      "wipeVisible":  false,
+                                      "activeElementId":  "",
+                                      "viewport":  "1280x900",
+                                      "scrollWidth":  1280,
+                                      "htmlClasses":  "",
+                                      "titleText":  "The jelly went everywhere!",
+                                      "kickerText":  "MEGA SPLAT!"
+                                  },
+                      "peach":  {
+                                    "count":  "10",
+                                    "percent":  "0%",
+                                    "prompt":  "Pop! The jelly burst into droplets and bounced right back.",
+                                    "flavor":  "peach",
+                                    "flavorLabel":  "Peach jelly",
+                                    "particles":  0,
+                                    "rings":  0,
+                                    "jellyAnimations":  0,
+                                    "jellyOpacity":  "1",
+                                    "faceSquished":  false,
+                                    "megaHidden":  true,
+                                    "gooBlobs":  0,
+                                    "gooDrips":  0,
+                                    "overlayRect":  {
+                                                        "x":  0,
+                                                        "y":  0,
+                                                        "w":  0,
+                                                        "h":  0
+                                                    },
+                                    "overlayDisplay":  "none",
+                                    "overlayOpacity":  "1",
+                                    "appInert":  false,
+                                    "wipeVisible":  false,
+                                    "activeElementId":  "jelly",
+                                    "viewport":  "1280x900",
+                                    "scrollWidth":  1280,
+                                    "htmlClasses":  "",
+                                    "titleText":  "The jelly went everywhere!",
+                                    "kickerText":  "MEGA SPLAT!"
+                                },
+                      "matcha":  {
+                                     "count":  "20",
+                                     "percent":  "0%",
+                                     "prompt":  "Pop! The jelly burst into droplets and bounced right back.",
+                                     "flavor":  "matcha",
+                                     "flavorLabel":  "Matcha jelly",
+                                     "particles":  0,
+                                     "rings":  0,
+                                     "jellyAnimations":  0,
+                                     "jellyOpacity":  "1",
+                                     "faceSquished":  false,
+                                     "megaHidden":  true,
+                                     "gooBlobs":  0,
+                                     "gooDrips":  0,
+                                     "overlayRect":  {
+                                                         "x":  0,
+                                                         "y":  0,
+                                                         "w":  0,
+                                                         "h":  0
+                                                     },
+                                     "overlayDisplay":  "none",
+                                     "overlayOpacity":  "1",
+                                     "appInert":  false,
+                                     "wipeVisible":  false,
+                                     "activeElementId":  "jelly",
+                                     "viewport":  "1280x900",
+                                     "scrollWidth":  1280,
+                                     "htmlClasses":  "",
+                                     "titleText":  "The jelly went everywhere!",
+                                     "kickerText":  "MEGA SPLAT!"
+                                 },
+                      "chocolate":  {
+                                        "count":  "30",
+                                        "percent":  "0%",
+                                        "prompt":  "Pop! The jelly burst into droplets and bounced right back.",
+                                        "flavor":  "chocolate",
+                                        "flavorLabel":  "Chocolate jelly",
+                                        "particles":  0,
+                                        "rings":  0,
+                                        "jellyAnimations":  0,
+                                        "jellyOpacity":  "1",
+                                        "faceSquished":  false,
+                                        "megaHidden":  true,
+                                        "gooBlobs":  0,
+                                        "gooDrips":  0,
+                                        "overlayRect":  {
+                                                            "x":  0,
+                                                            "y":  0,
+                                                            "w":  0,
+                                                            "h":  0
+                                                        },
+                                        "overlayDisplay":  "none",
+                                        "overlayOpacity":  "1",
+                                        "appInert":  false,
+                                        "wipeVisible":  false,
+                                        "activeElementId":  "jelly",
+                                        "viewport":  "1280x900",
+                                        "scrollWidth":  1280,
+                                        "htmlClasses":  "",
+                                        "titleText":  "The jelly went everywhere!",
+                                        "kickerText":  "MEGA SPLAT!"
+                                    },
+                      "megaActive":  {
+                                         "count":  "40",
+                                         "percent":  "0%",
+                                         "prompt":  "MEGA SPLAT! That one went everywhere — wipe the screen to meet your new jelly.",
+                                         "flavor":  "blueberry",
+                                         "flavorLabel":  "Blueberry jelly",
+                                         "particles":  18,
+                                         "rings":  1,
+                                         "jellyAnimations":  1,
+                                         "jellyOpacity":  "1",
+                                         "faceSquished":  true,
+                                         "megaHidden":  false,
+                                         "gooBlobs":  30,
+                                         "gooDrips":  16,
+                                         "overlayRect":  {
+                                                             "x":  0,
+                                                             "y":  0,
+                                                             "w":  1280,
+                                                             "h":  900
+                                                         },
+                                         "overlayDisplay":  "grid",
+                                         "overlayOpacity":  "1",
+                                         "appInert":  true,
+                                         "wipeVisible":  true,
+                                         "activeElementId":  "wipe-button",
+                                         "viewport":  "1280x900",
+                                         "scrollWidth":  1280,
+                                         "htmlClasses":  "splat-active",
+                                         "titleText":  "The jelly went everywhere!",
+                                         "kickerText":  "MEGA SPLAT!"
+                                     },
+                      "afterWipe":  {
+                                        "count":  "40",
+                                        "percent":  "0%",
+                                        "prompt":  "MEGA SPLAT! That one went everywhere — wipe the screen to meet your new jelly.",
+                                        "flavor":  "blueberry",
+                                        "flavorLabel":  "Blueberry jelly",
+                                        "particles":  0,
+                                        "rings":  0,
+                                        "jellyAnimations":  0,
+                                        "jellyOpacity":  "1",
+                                        "faceSquished":  false,
+                                        "megaHidden":  true,
+                                        "gooBlobs":  0,
+                                        "gooDrips":  0,
+                                        "overlayRect":  {
+                                                            "x":  0,
+                                                            "y":  0,
+                                                            "w":  0,
+                                                            "h":  0
+                                                        },
+                                        "overlayDisplay":  "none",
+                                        "overlayOpacity":  "0",
+                                        "appInert":  false,
+                                        "wipeVisible":  false,
+                                        "activeElementId":  "",
+                                        "viewport":  "1280x900",
+                                        "scrollWidth":  1280,
+                                        "htmlClasses":  "",
+                                        "titleText":  "The jelly went everywhere!",
+                                        "kickerText":  "MEGA SPLAT!"
+                                    },
+                      "lemon":  {
+                                    "count":  "50",
+                                    "percent":  "0%",
+                                    "prompt":  "Pop! The jelly burst into droplets and bounced right back.",
+                                    "flavor":  "lemon",
+                                    "flavorLabel":  "Lemon jelly",
+                                    "particles":  0,
+                                    "rings":  0,
+                                    "jellyAnimations":  0,
+                                    "jellyOpacity":  "1",
+                                    "faceSquished":  false,
+                                    "megaHidden":  true,
+                                    "gooBlobs":  0,
+                                    "gooDrips":  0,
+                                    "overlayRect":  {
+                                                        "x":  0,
+                                                        "y":  0,
+                                                        "w":  0,
+                                                        "h":  0
+                                                    },
+                                    "overlayDisplay":  "none",
+                                    "overlayOpacity":  "0",
+                                    "appInert":  false,
+                                    "wipeVisible":  false,
+                                    "activeElementId":  "jelly",
+                                    "viewport":  "1280x900",
+                                    "scrollWidth":  1280,
+                                    "htmlClasses":  "",
+                                    "titleText":  "The jelly went everywhere!",
+                                    "kickerText":  "MEGA SPLAT!"
+                                },
+                      "grape":  {
+                                    "count":  "60",
+                                    "percent":  "0%",
+                                    "prompt":  "Pop! The jelly burst into droplets and bounced right back.",
+                                    "flavor":  "grape",
+                                    "flavorLabel":  "Grape jelly",
+                                    "particles":  0,
+                                    "rings":  0,
+                                    "jellyAnimations":  0,
+                                    "jellyOpacity":  "1",
+                                    "faceSquished":  false,
+                                    "megaHidden":  true,
+                                    "gooBlobs":  0,
+                                    "gooDrips":  0,
+                                    "overlayRect":  {
+                                                        "x":  0,
+                                                        "y":  0,
+                                                        "w":  0,
+                                                        "h":  0
+                                                    },
+                                    "overlayDisplay":  "none",
+                                    "overlayOpacity":  "0",
+                                    "appInert":  false,
+                                    "wipeVisible":  false,
+                                    "activeElementId":  "jelly",
+                                    "viewport":  "1280x900",
+                                    "scrollWidth":  1280,
+                                    "htmlClasses":  "",
+                                    "titleText":  "The jelly went everywhere!",
+                                    "kickerText":  "MEGA SPLAT!"
+                                },
+                      "backToStrawberry":  {
+                                               "count":  "70",
+                                               "percent":  "0%",
+                                               "prompt":  "Pop! The jelly burst into droplets and bounced right back.",
+                                               "flavor":  "strawberry",
+                                               "flavorLabel":  "Strawberry jelly",
+                                               "particles":  0,
+                                               "rings":  0,
+                                               "jellyAnimations":  0,
+                                               "jellyOpacity":  "1",
+                                               "faceSquished":  false,
+                                               "megaHidden":  true,
+                                               "gooBlobs":  0,
+                                               "gooDrips":  0,
+                                               "overlayRect":  {
+                                                                   "x":  0,
+                                                                   "y":  0,
+                                                                   "w":  0,
+                                                                   "h":  0
+                                                               },
+                                               "overlayDisplay":  "none",
+                                               "overlayOpacity":  "0",
+                                               "appInert":  false,
+                                               "wipeVisible":  false,
+                                               "activeElementId":  "jelly",
+                                               "viewport":  "1280x900",
+                                               "scrollWidth":  1280,
+                                               "htmlClasses":  "",
+                                               "titleText":  "The jelly went everywhere!",
+                                               "kickerText":  "MEGA SPLAT!"
+                                           },
+                      "secondMega":  {
+                                         "count":  "80",
+                                         "percent":  "0%",
+                                         "prompt":  "MEGA SPLAT! That one went everywhere — wipe the screen to meet your new jelly.",
+                                         "flavor":  "peach",
+                                         "flavorLabel":  "Peach jelly",
+                                         "particles":  18,
+                                         "rings":  1,
+                                         "jellyAnimations":  1,
+                                         "jellyOpacity":  "1",
+                                         "faceSquished":  true,
+                                         "megaHidden":  false,
+                                         "gooBlobs":  30,
+                                         "gooDrips":  16,
+                                         "overlayRect":  {
+                                                             "x":  0,
+                                                             "y":  0,
+                                                             "w":  1280,
+                                                             "h":  900
+                                                         },
+                                         "overlayDisplay":  "grid",
+                                         "overlayOpacity":  "1",
+                                         "appInert":  true,
+                                         "wipeVisible":  true,
+                                         "activeElementId":  "wipe-button",
+                                         "viewport":  "1280x900",
+                                         "scrollWidth":  1280,
+                                         "htmlClasses":  "splat-active",
+                                         "titleText":  "The jelly went everywhere!",
+                                         "kickerText":  "MEGA SPLAT!"
+                                     },
+                      "afterEscape":  {
+                                          "count":  "80",
+                                          "percent":  "0%",
+                                          "prompt":  "MEGA SPLAT! That one went everywhere — wipe the screen to meet your new jelly.",
+                                          "flavor":  "peach",
+                                          "flavorLabel":  "Peach jelly",
+                                          "particles":  0,
+                                          "rings":  0,
+                                          "jellyAnimations":  0,
+                                          "jellyOpacity":  "1",
+                                          "faceSquished":  false,
+                                          "megaHidden":  true,
+                                          "gooBlobs":  0,
+                                          "gooDrips":  0,
+                                          "overlayRect":  {
+                                                              "x":  0,
+                                                              "y":  0,
+                                                              "w":  0,
+                                                              "h":  0
+                                                          },
+                                          "overlayDisplay":  "none",
+                                          "overlayOpacity":  "0",
+                                          "appInert":  false,
+                                          "wipeVisible":  false,
+                                          "activeElementId":  "",
+                                          "viewport":  "1280x900",
+                                          "scrollWidth":  1280,
+                                          "htmlClasses":  "",
+                                          "titleText":  "The jelly went everywhere!",
+                                          "kickerText":  "MEGA SPLAT!"
+                                      }
+                  },
+    "runtimeErrors":  [
+
+                      ]
+}
