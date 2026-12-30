@@ -18,7 +18,25 @@
 
     <section class="stage" aria-label="Squishy Break play area">
       <div class="topbar">
-        <p class="stage-label">Strawberry jelly</p>
+        <div class="status-block">
+          <p class="stage-label">Strawberry jelly</p>
+          <div class="meter-head">
+            <span class="meter-label" id="meter-label">Jiggle meter</span>
+            <span class="meter-percent" id="meter-percent">0%</span>
+          </div>
+          <div
+            class="meter-track"
+            id="jiggle-meter"
+            role="progressbar"
+            aria-labelledby="meter-label"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            aria-valuetext="0 of 10 squishes"
+          >
+            <div class="meter-fill" id="meter-fill"></div>
+          </div>
+        </div>
         <div class="counter" aria-label="Number of squishes">
           <span class="counter-label">Squishes</span>
           <strong class="counter-value" id="squish-count">0</strong>
@@ -45,9 +63,20 @@
           </span>
         </button>
 
+        <div class="burst-layer" id="burst-layer" aria-hidden="true"></div>
+
         <p class="prompt" id="jelly-note" role="status" aria-live="polite">Tap, click, or press Enter on the jelly.</p>
       </div>
     </section>
+
+    <div class="controls">
+      <button class="reset-button" id="reset-button" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <path d="M4 12a8 8 0 1 0 2.35-5.65L4 8.7M4 4v4.7h4.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Reset jelly</span>
+      </button>
+    </div>
 
     <p class="footnote">No scores to chase. Just squish, breathe, repeat.</p>
   </main>
