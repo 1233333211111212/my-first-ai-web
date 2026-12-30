@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My First AI-Built Page</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1b2340;
+      --muted: #55607f;
+      --accent: #5b5bd6;
+      --accent-dark: #4343b8;
+      --card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, #eef2ff 0%, #fdf2f8 55%, #ecfeff 100%);
+    }
+
+    main {
+      width: min(100%, 560px);
+      padding: 44px 36px 38px;
+      text-align: center;
+      background: var(--card);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(27, 35, 64, 0.14);
+    }
+
+    .badge {
+      display: inline-block;
+      margin: 0 0 18px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      background: #eef0ff;
+      border-radius: 999px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.9rem, 5vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .intro {
+      margin: 0 auto 24px;
+      max-width: 42ch;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    #message {
+      margin: 0 0 24px;
+      padding: 18px 20px;
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: #374151;
+      background: #f6f7fb;
+      border: 2px dashed #cfd5e8;
+      border-radius: 16px;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    #message.changed {
+      color: #14532d;
+      background: #ecfdf3;
+      border-color: #6ee7a8;
+      border-style: solid;
+      transform: scale(1.02);
+    }
+
+    button {
+      appearance: none;
+      border: 0;
+      padding: 15px 28px;
+      font: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--accent);
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(91, 91, 214, 0.32);
+      transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--accent-dark);
+    }
+
+    button:active {
+      transform: translateY(2px);
+      box-shadow: 0 5px 12px rgba(91, 91, 214, 0.28);
+    }
+
+    button:focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 3px;
+    }
+
+    .hint {
+      margin: 22px 0 0;
+      font-size: 0.88rem;
+      color: #7a84a0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="badge">Exercise 1.1 · Practice page</p>
+    <h1>My First AI-Built Page</h1>
+    <p class="intro">A tiny local page built with plain HTML, CSS and JavaScript. No frameworks, no external dependencies.</p>
+
+    <p id="message" role="status" aria-live="polite">The button has not been clicked yet.</p>
+
+    <button id="change-button" type="button">Click me to change the message</button>
+
+    <p class="hint">Everything on this page works offline.</p>
+  </main>
+
+  <script>
+    (function () {
+      var button = document.getElementById("change-button");
+      var message = document.getElementById("message");
+      var clicks = 0;
+
+      button.addEventListener("click", function () {
+        clicks += 1;
+        if (clicks === 1) {
+          message.textContent = "It works! You clicked the button and changed this message.";
+        } else {
+          message.textContent = "You clicked " + clicks + " times. The message is still responding!";
+        }
+        message.classList.add("changed");
+      });
+    })();
+  </script>
+</body>
+</html>
