@@ -301,6 +301,14 @@ h1 span {
 }
 
 .jelly {
+  --jelly-top: #ffb5ce;
+  --jelly-mid: #ff86ae;
+  --jelly-deep: #fa5d96;
+  --jelly-deepest: #df3d7e;
+  --jelly-inset: rgba(167, 20, 83, 0.28);
+  --jelly-drop: rgba(163, 34, 91, 0.52);
+  --jelly-ink: #4a1730;
+  --jelly-cheek: rgba(255, 226, 236, 0.62);
   position: relative;
   z-index: 2;
   display: block;
@@ -315,12 +323,12 @@ h1 span {
   background:
     radial-gradient(ellipse at 31% 20%, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 33%),
     radial-gradient(ellipse at 74% 24%, rgba(255, 255, 255, 0.3) 0%, transparent 25%),
-    linear-gradient(158deg, #ffb5ce 0%, #ff86ae 34%, #fa5d96 67%, #df3d7e 100%);
+    linear-gradient(158deg, var(--jelly-top) 0%, var(--jelly-mid) 34%, var(--jelly-deep) 67%, var(--jelly-deepest) 100%);
   box-shadow:
-    inset -17px -24px 34px rgba(167, 20, 83, 0.28),
+    inset -17px -24px 34px var(--jelly-inset),
     inset 15px 19px 28px rgba(255, 255, 255, 0.36),
     inset 0 -9px 0 rgba(255, 255, 255, 0.12),
-    0 22px 30px -18px rgba(163, 34, 91, 0.52);
+    0 22px 30px -18px var(--jelly-drop);
   cursor: pointer;
   transform-origin: 50% 92%;
   will-change: transform, opacity;
@@ -328,6 +336,28 @@ h1 span {
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+.jelly[data-flavor="peach"] {
+  --jelly-top: #ffe2a6;
+  --jelly-mid: #ffc56d;
+  --jelly-deep: #ff9d4f;
+  --jelly-deepest: #f0783d;
+  --jelly-inset: rgba(190, 88, 22, 0.26);
+  --jelly-drop: rgba(190, 92, 28, 0.46);
+  --jelly-ink: #572a1d;
+  --jelly-cheek: rgba(255, 244, 222, 0.7);
+}
+
+.jelly[data-flavor="matcha"] {
+  --jelly-top: #d8f5b9;
+  --jelly-mid: #abe37c;
+  --jelly-deep: #72ca70;
+  --jelly-deepest: #43a56f;
+  --jelly-inset: rgba(22, 112, 64, 0.26);
+  --jelly-drop: rgba(26, 124, 72, 0.42);
+  --jelly-ink: #173d2d;
+  --jelly-cheek: rgba(244, 255, 226, 0.58);
 }
 
 .jelly:focus-visible {
@@ -440,7 +470,7 @@ h1 span {
   width: 15px;
   height: 20px;
   border-radius: 50%;
-  background: var(--berry-900);
+  background: var(--jelly-ink);
   box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.18);
   transition: transform 0.11s ease, height 0.11s ease;
 }
@@ -470,7 +500,7 @@ h1 span {
   width: 22px;
   height: 12px;
   border-radius: 50%;
-  background: rgba(255, 226, 236, 0.62);
+  background: var(--jelly-cheek);
   filter: blur(0.2px);
 }
 
@@ -489,7 +519,7 @@ h1 span {
   width: 24px;
   height: 13px;
   transform: translateX(-50%);
-  border-bottom: 3.5px solid var(--berry-900);
+  border-bottom: 3.5px solid var(--jelly-ink);
   border-radius: 0 0 50% 50%;
   transition: width 0.11s ease, height 0.11s ease, border-radius 0.11s ease, top 0.11s ease;
 }
@@ -507,7 +537,7 @@ h1 span {
   top: 36px;
   width: 16px;
   height: 17px;
-  border: 3.5px solid var(--berry-900);
+  border: 3.5px solid var(--jelly-ink);
   border-radius: 50%;
   background: rgba(74, 23, 48, 0.14);
 }

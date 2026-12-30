@@ -6,6 +6,7 @@
   <meta name="description" content="Squishy Break — a tiny strawberry jelly you can squish when your brain needs a wobble.">
   <meta name="theme-color" content="#fff1f5">
   <title>Squishy Break — A Tiny Jelly Break</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,7 +20,7 @@
     <section class="stage" aria-label="Squishy Break play area">
       <div class="topbar">
         <div class="status-block">
-          <p class="stage-label">Strawberry jelly</p>
+          <p class="stage-label" id="flavor-label">Strawberry jelly</p>
           <div class="meter-head">
             <span class="meter-label" id="meter-label">Jiggle meter</span>
             <span class="meter-percent" id="meter-percent">0%</span>
@@ -47,7 +48,7 @@
         <div class="plate" aria-hidden="true"></div>
         <div class="jelly-shadow" id="jelly-shadow" aria-hidden="true"></div>
 
-        <button class="jelly" id="jelly" type="button" aria-label="Squish the jelly">
+        <button class="jelly" id="jelly" type="button" aria-label="Squish the jelly" data-flavor="strawberry">
           <span class="topping" aria-hidden="true">
             <span class="cream"></span>
             <span class="cherry"></span>

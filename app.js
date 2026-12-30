@@ -4,11 +4,17 @@
 
   var SQUISHES_PER_BURST = 10;
   var INITIAL_NOTE = "Tap, click, or press Enter on the jelly.";
+  var FLAVORS = [
+    { id: "strawberry", label: "Strawberry jelly" },
+    { id: "peach", label: "Peach jelly" },
+    { id: "matcha", label: "Matcha jelly" }
+  ];
 
   var jelly = document.getElementById("jelly");
   var shadow = document.getElementById("jelly-shadow");
   var countEl = document.getElementById("squish-count");
   var noteEl = document.getElementById("jelly-note");
+  var flavorLabel = document.getElementById("flavor-label");
   var resetButton = document.getElementById("reset-button");
   var meter = document.getElementById("jiggle-meter");
   var meterFill = document.getElementById("meter-fill");
@@ -17,6 +23,7 @@
 
   var totalSquishes = 0;
   var charge = 0;
+  var flavorIndex = 0;
   var activeAnimation = null;
   var shadowAnimation = null;
   var reducedTimer = null;
@@ -82,6 +89,19 @@
     meter.setAttribute("aria-valuetext", charge + " of " + SQUISHES_PER_BURST + " squishes");
   }
 
+  function applyFlavor(index) {
+    flavorIndex = index;
+    var flavor = FLAVORS[flavorIndex];
+    jelly.setAttribute("data-flavor", flavor.id);
+    if (flavorLabel) {
+      flavorLabel.textContent = flavor.label;
+    }
+  }
+
+  function advanceFlavor() {
+    applyFlavor((flavorIndex + 1) % FLAVORS.length);
+  }
+
   function popCounter() {
     if (reducedMotion.matches || typeof countEl.animate !== "function") {
       return;
@@ -136,6 +156,7 @@
     jelly.classList.add("is-squished");
 
     if (reducedMotion.matches || typeof jelly.animate !== "function") {
+      advanceFlavor();
       reducedTimer = window.setTimeout(function () {
         reducedTimer = null;
         jelly.classList.remove("is-squished");
@@ -176,6 +197,8 @@
     if (!burstLayer) {
       return;
     }
+
+    advanceFlavor();
 
     var centerX = jelly.offsetLeft + jelly.offsetWidth / 2;
     var centerY = jelly.offsetTop + jelly.offsetHeight * 0.52;
@@ -289,6 +312,7 @@
     charge = 0;
     countEl.textContent = "0";
     updateMeter();
+    applyFlavor(0);
     noteEl.textContent = INITIAL_NOTE;
   }
 
@@ -296,4 +320,5 @@
   resetButton.addEventListener("click", resetEverything);
 
   updateMeter();
+  applyFlavor(0);
 })();

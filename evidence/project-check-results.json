@@ -1,0 +1,955 @@
+﻿{
+    "summary":  {
+                    "passed":  49,
+                    "failed":  0,
+                    "total":  49
+                },
+    "assertions":  [
+                       {
+                           "check":  "Initial count is 0",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Initial meter is 0%",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Initial prompt matches",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Initial jelly is the strawberry flavour",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Reset is visible",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "No external resource requests",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "First click increments to 1",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "First click fills meter to 10%",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Squish animation is running mid-click",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Squish feedback text shown",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Animation settles: no active animation and face restored",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Settled count still 1",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "After 9 total squishes count is 9",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Meter is 90% after 9 squishes",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "10th squish increments count to 10",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Burst resets the meter to 0%",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Burst feedback text shown",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Droplet particles are visible in burst",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "A burst swaps in a new-looking peach jelly",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Jelly comes back fully visible after burst",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Burst particles cleaned up after settling",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Count remains 10 after burst",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Reset returns to zero before edge test",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Reset restores the original strawberry jelly",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "20 rapid clicks register exactly 20",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "20 rapid clicks end with meter at 0% after two bursts",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Rapid clicks leave jelly visible and not stuck",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Rapid clicks leave no stray particles",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Rapid clicking does not create horizontal overflow",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Burst particles appeared during rapid clicking",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Two bursts in the rapid run advance strawberry to peach to matcha",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Enter key on focused jelly adds exactly one squish",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Keyboard squish updates meter to 10%",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Keyboard squish plays and settles the animation",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Reset during animation zeroes count and meter",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Reset during animation clears visuals and prompt",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Reset during a normal squish keeps the strawberry jelly",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Squish after reset starts cleanly at 1 and 10%",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Repeat squish plays and settles",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Reset during burst clears particles, ring and animations",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Reset during burst restores strawberry after the peach flavour appeared",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Jelly is usable immediately after reset-during-burst",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Progress existed before refresh",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Refresh returns a fresh initial state",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Desktop page fits viewport without vertical scroll at 1280x900",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Desktop page has no horizontal overflow",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Mobile layout has no horizontal overflow",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Mobile initial state is intact",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Mobile click works and updates count to 1",
+                           "pass":  true,
+                           "detail":  ""
+                       }
+                   ],
+    "snapshots":  {
+                      "initial":  {
+                                      "count":  "0",
+                                      "percent":  "0%",
+                                      "fillWidthStyle":  "0%",
+                                      "meterNow":  "0",
+                                      "meterText":  "0 of 10 squishes",
+                                      "prompt":  "Tap, click, or press Enter on the jelly.",
+                                      "flavor":  "strawberry",
+                                      "flavorLabel":  "Strawberry jelly",
+                                      "faceSquished":  false,
+                                      "jellyAnimations":  0,
+                                      "jellyOpacity":  "1",
+                                      "particles":  0,
+                                      "rings":  0,
+                                      "resetVisible":  true,
+                                      "jellyBox":  {
+                                                       "x":  529,
+                                                       "y":  415,
+                                                       "w":  222,
+                                                       "h":  190
+                                                   },
+                                      "viewport":  "1280x900",
+                                      "scrollWidth":  1280,
+                                      "scrollHeight":  900,
+                                      "visibleReset":  true,
+                                      "externalRequests":  [
+
+                                                           ]
+                                  },
+                      "normalFirstMid":  {
+                                             "count":  "1",
+                                             "percent":  "10%",
+                                             "fillWidthStyle":  "10%",
+                                             "meterNow":  "10",
+                                             "meterText":  "1 of 10 squishes",
+                                             "prompt":  "Squish! The jelly wobbled back into shape.",
+                                             "flavor":  "strawberry",
+                                             "flavorLabel":  "Strawberry jelly",
+                                             "faceSquished":  true,
+                                             "jellyAnimations":  1,
+                                             "jellyOpacity":  "1",
+                                             "particles":  0,
+                                             "rings":  0,
+                                             "resetVisible":  true,
+                                             "jellyBox":  {
+                                                              "x":  530,
+                                                              "y":  409,
+                                                              "w":  220,
+                                                              "h":  195
+                                                          },
+                                             "viewport":  "1280x900",
+                                             "scrollWidth":  1280,
+                                             "scrollHeight":  900,
+                                             "visibleReset":  true,
+                                             "externalRequests":  [
+
+                                                                  ]
+                                         },
+                      "normalFirstSettled":  {
+                                                 "count":  "1",
+                                                 "percent":  "10%",
+                                                 "fillWidthStyle":  "10%",
+                                                 "meterNow":  "10",
+                                                 "meterText":  "1 of 10 squishes",
+                                                 "prompt":  "Squish! The jelly wobbled back into shape.",
+                                                 "flavor":  "strawberry",
+                                                 "flavorLabel":  "Strawberry jelly",
+                                                 "faceSquished":  false,
+                                                 "jellyAnimations":  0,
+                                                 "jellyOpacity":  "1",
+                                                 "particles":  0,
+                                                 "rings":  0,
+                                                 "resetVisible":  true,
+                                                 "jellyBox":  {
+                                                                  "x":  529,
+                                                                  "y":  415,
+                                                                  "w":  222,
+                                                                  "h":  190
+                                                              },
+                                                 "viewport":  "1280x900",
+                                                 "scrollWidth":  1280,
+                                                 "scrollHeight":  900,
+                                                 "visibleReset":  true,
+                                                 "externalRequests":  [
+
+                                                                      ]
+                                             },
+                      "normalNine":  {
+                                         "count":  "9",
+                                         "percent":  "90%",
+                                         "fillWidthStyle":  "90%",
+                                         "meterNow":  "90",
+                                         "meterText":  "9 of 10 squishes",
+                                         "prompt":  "Squish! The jelly wobbled back into shape.",
+                                         "flavor":  "strawberry",
+                                         "flavorLabel":  "Strawberry jelly",
+                                         "faceSquished":  false,
+                                         "jellyAnimations":  0,
+                                         "jellyOpacity":  "1",
+                                         "particles":  0,
+                                         "rings":  0,
+                                         "resetVisible":  true,
+                                         "jellyBox":  {
+                                                          "x":  529,
+                                                          "y":  415,
+                                                          "w":  222,
+                                                          "h":  190
+                                                      },
+                                         "viewport":  "1280x900",
+                                         "scrollWidth":  1280,
+                                         "scrollHeight":  900,
+                                         "visibleReset":  true,
+                                         "externalRequests":  [
+
+                                                              ]
+                                     },
+                      "burstMid":  {
+                                       "count":  "10",
+                                       "percent":  "0%",
+                                       "fillWidthStyle":  "0%",
+                                       "meterNow":  "0",
+                                       "meterText":  "0 of 10 squishes",
+                                       "prompt":  "Pop! The jelly burst into droplets and bounced right back.",
+                                       "flavor":  "peach",
+                                       "flavorLabel":  "Peach jelly",
+                                       "faceSquished":  true,
+                                       "jellyAnimations":  1,
+                                       "jellyOpacity":  "0.35611",
+                                       "particles":  18,
+                                       "rings":  1,
+                                       "resetVisible":  true,
+                                       "jellyBox":  {
+                                                        "x":  577,
+                                                        "y":  526,
+                                                        "w":  127,
+                                                        "h":  71
+                                                    },
+                                       "viewport":  "1280x900",
+                                       "scrollWidth":  1280,
+                                       "scrollHeight":  900,
+                                       "visibleReset":  true,
+                                       "externalRequests":  [
+
+                                                            ]
+                                   },
+                      "burstSettled":  {
+                                           "count":  "10",
+                                           "percent":  "0%",
+                                           "fillWidthStyle":  "0%",
+                                           "meterNow":  "0",
+                                           "meterText":  "0 of 10 squishes",
+                                           "prompt":  "Pop! The jelly burst into droplets and bounced right back.",
+                                           "flavor":  "peach",
+                                           "flavorLabel":  "Peach jelly",
+                                           "faceSquished":  false,
+                                           "jellyAnimations":  0,
+                                           "jellyOpacity":  "1",
+                                           "particles":  0,
+                                           "rings":  0,
+                                           "resetVisible":  true,
+                                           "jellyBox":  {
+                                                            "x":  529,
+                                                            "y":  415,
+                                                            "w":  222,
+                                                            "h":  190
+                                                        },
+                                           "viewport":  "1280x900",
+                                           "scrollWidth":  1280,
+                                           "scrollHeight":  900,
+                                           "visibleReset":  true,
+                                           "externalRequests":  [
+
+                                                                ]
+                                       },
+                      "afterResetBeforeEdge":  {
+                                                   "count":  "0",
+                                                   "percent":  "0%",
+                                                   "fillWidthStyle":  "0%",
+                                                   "meterNow":  "0",
+                                                   "meterText":  "0 of 10 squishes",
+                                                   "prompt":  "Tap, click, or press Enter on the jelly.",
+                                                   "flavor":  "strawberry",
+                                                   "flavorLabel":  "Strawberry jelly",
+                                                   "faceSquished":  false,
+                                                   "jellyAnimations":  0,
+                                                   "jellyOpacity":  "1",
+                                                   "particles":  0,
+                                                   "rings":  0,
+                                                   "resetVisible":  true,
+                                                   "jellyBox":  {
+                                                                    "x":  529,
+                                                                    "y":  415,
+                                                                    "w":  222,
+                                                                    "h":  190
+                                                                },
+                                                   "viewport":  "1280x900",
+                                                   "scrollWidth":  1280,
+                                                   "scrollHeight":  900,
+                                                   "visibleReset":  true,
+                                                   "externalRequests":  [
+
+                                                                        ]
+                                               },
+                      "rapidImmediate":  {
+                                             "count":  "20",
+                                             "percent":  "0%",
+                                             "fillWidthStyle":  "0%",
+                                             "meterNow":  "0",
+                                             "meterText":  "0 of 10 squishes",
+                                             "prompt":  "Pop! The jelly burst into droplets and bounced right back.",
+                                             "flavor":  "peach",
+                                             "flavorLabel":  "Peach jelly",
+                                             "faceSquished":  true,
+                                             "jellyAnimations":  1,
+                                             "jellyOpacity":  "1",
+                                             "particles":  18,
+                                             "rings":  1,
+                                             "resetVisible":  true,
+                                             "jellyBox":  {
+                                                              "x":  529,
+                                                              "y":  415,
+                                                              "w":  222,
+                                                              "h":  190
+                                                          },
+                                             "viewport":  "1280x900",
+                                             "scrollWidth":  1280,
+                                             "scrollHeight":  900,
+                                             "visibleReset":  true,
+                                             "externalRequests":  [
+
+                                                                  ]
+                                         },
+                      "rapidBurstMid":  {
+                                            "count":  "20",
+                                            "percent":  "0%",
+                                            "fillWidthStyle":  "0%",
+                                            "meterNow":  "0",
+                                            "meterText":  "0 of 10 squishes",
+                                            "prompt":  "Pop! The jelly burst into droplets and bounced right back.",
+                                            "flavor":  "matcha",
+                                            "flavorLabel":  "Matcha jelly",
+                                            "faceSquished":  true,
+                                            "jellyAnimations":  1,
+                                            "jellyOpacity":  "0.356293",
+                                            "particles":  36,
+                                            "rings":  2,
+                                            "resetVisible":  true,
+                                            "jellyBox":  {
+                                                             "x":  577,
+                                                             "y":  526,
+                                                             "w":  127,
+                                                             "h":  71
+                                                         },
+                                            "viewport":  "1280x900",
+                                            "scrollWidth":  1280,
+                                            "scrollHeight":  900,
+                                            "visibleReset":  true,
+                                            "externalRequests":  [
+
+                                                                 ]
+                                        },
+                      "rapidSettled":  {
+                                           "count":  "20",
+                                           "percent":  "0%",
+                                           "fillWidthStyle":  "0%",
+                                           "meterNow":  "0",
+                                           "meterText":  "0 of 10 squishes",
+                                           "prompt":  "Pop! The jelly burst into droplets and bounced right back.",
+                                           "flavor":  "matcha",
+                                           "flavorLabel":  "Matcha jelly",
+                                           "faceSquished":  false,
+                                           "jellyAnimations":  0,
+                                           "jellyOpacity":  "1",
+                                           "particles":  0,
+                                           "rings":  0,
+                                           "resetVisible":  true,
+                                           "jellyBox":  {
+                                                            "x":  529,
+                                                            "y":  415,
+                                                            "w":  222,
+                                                            "h":  190
+                                                        },
+                                           "viewport":  "1280x900",
+                                           "scrollWidth":  1280,
+                                           "scrollHeight":  900,
+                                           "visibleReset":  true,
+                                           "externalRequests":  [
+
+                                                                ]
+                                       },
+                      "keyboardMid":  {
+                                          "count":  "21",
+                                          "percent":  "10%",
+                                          "fillWidthStyle":  "10%",
+                                          "meterNow":  "10",
+                                          "meterText":  "1 of 10 squishes",
+                                          "prompt":  "Squish! The jelly wobbled back into shape.",
+                                          "flavor":  "matcha",
+                                          "flavorLabel":  "Matcha jelly",
+                                          "faceSquished":  true,
+                                          "jellyAnimations":  1,
+                                          "jellyOpacity":  "1",
+                                          "particles":  0,
+                                          "rings":  0,
+                                          "resetVisible":  true,
+                                          "jellyBox":  {
+                                                           "x":  526,
+                                                           "y":  418,
+                                                           "w":  227,
+                                                           "h":  187
+                                                       },
+                                          "viewport":  "1280x900",
+                                          "scrollWidth":  1280,
+                                          "scrollHeight":  900,
+                                          "visibleReset":  true,
+                                          "externalRequests":  [
+
+                                                               ]
+                                      },
+                      "keyboardSettled":  {
+                                              "count":  "21",
+                                              "percent":  "10%",
+                                              "fillWidthStyle":  "10%",
+                                              "meterNow":  "10",
+                                              "meterText":  "1 of 10 squishes",
+                                              "prompt":  "Squish! The jelly wobbled back into shape.",
+                                              "flavor":  "matcha",
+                                              "flavorLabel":  "Matcha jelly",
+                                              "faceSquished":  false,
+                                              "jellyAnimations":  0,
+                                              "jellyOpacity":  "1",
+                                              "particles":  0,
+                                              "rings":  0,
+                                              "resetVisible":  true,
+                                              "jellyBox":  {
+                                                               "x":  529,
+                                                               "y":  415,
+                                                               "w":  222,
+                                                               "h":  190
+                                                           },
+                                              "viewport":  "1280x900",
+                                              "scrollWidth":  1280,
+                                              "scrollHeight":  900,
+                                              "visibleReset":  true,
+                                              "externalRequests":  [
+
+                                                                   ]
+                                          },
+                      "beforeResetMidAnimation":  {
+                                                      "count":  "3",
+                                                      "percent":  "30%",
+                                                      "fillWidthStyle":  "30%",
+                                                      "meterNow":  "30",
+                                                      "meterText":  "3 of 10 squishes",
+                                                      "prompt":  "Squish! The jelly wobbled back into shape.",
+                                                      "flavor":  "strawberry",
+                                                      "flavorLabel":  "Strawberry jelly",
+                                                      "faceSquished":  true,
+                                                      "jellyAnimations":  1,
+                                                      "jellyOpacity":  "1",
+                                                      "particles":  0,
+                                                      "rings":  0,
+                                                      "resetVisible":  true,
+                                                      "jellyBox":  {
+                                                                       "x":  514,
+                                                                       "y":  445,
+                                                                       "w":  249,
+                                                                       "h":  166
+                                                                   },
+                                                      "viewport":  "1280x900",
+                                                      "scrollWidth":  1280,
+                                                      "scrollHeight":  900,
+                                                      "visibleReset":  true,
+                                                      "externalRequests":  [
+
+                                                                           ]
+                                                  },
+                      "resetDuringAnimation":  {
+                                                   "count":  "0",
+                                                   "percent":  "0%",
+                                                   "fillWidthStyle":  "0%",
+                                                   "meterNow":  "0",
+                                                   "meterText":  "0 of 10 squishes",
+                                                   "prompt":  "Tap, click, or press Enter on the jelly.",
+                                                   "flavor":  "strawberry",
+                                                   "flavorLabel":  "Strawberry jelly",
+                                                   "faceSquished":  false,
+                                                   "jellyAnimations":  0,
+                                                   "jellyOpacity":  "1",
+                                                   "particles":  0,
+                                                   "rings":  0,
+                                                   "resetVisible":  true,
+                                                   "jellyBox":  {
+                                                                    "x":  529,
+                                                                    "y":  415,
+                                                                    "w":  222,
+                                                                    "h":  190
+                                                                },
+                                                   "viewport":  "1280x900",
+                                                   "scrollWidth":  1280,
+                                                   "scrollHeight":  900,
+                                                   "visibleReset":  true,
+                                                   "externalRequests":  [
+
+                                                                        ]
+                                               },
+                      "repeatAfterResetMid":  {
+                                                  "count":  "1",
+                                                  "percent":  "10%",
+                                                  "fillWidthStyle":  "10%",
+                                                  "meterNow":  "10",
+                                                  "meterText":  "1 of 10 squishes",
+                                                  "prompt":  "Squish! The jelly wobbled back into shape.",
+                                                  "flavor":  "strawberry",
+                                                  "flavorLabel":  "Strawberry jelly",
+                                                  "faceSquished":  true,
+                                                  "jellyAnimations":  1,
+                                                  "jellyOpacity":  "1",
+                                                  "particles":  0,
+                                                  "rings":  0,
+                                                  "resetVisible":  true,
+                                                  "jellyBox":  {
+                                                                   "x":  533,
+                                                                   "y":  403,
+                                                                   "w":  216,
+                                                                   "h":  200
+                                                               },
+                                                  "viewport":  "1280x900",
+                                                  "scrollWidth":  1280,
+                                                  "scrollHeight":  900,
+                                                  "visibleReset":  true,
+                                                  "externalRequests":  [
+
+                                                                       ]
+                                              },
+                      "repeatAfterResetSettled":  {
+                                                      "count":  "1",
+                                                      "percent":  "10%",
+                                                      "fillWidthStyle":  "10%",
+                                                      "meterNow":  "10",
+                                                      "meterText":  "1 of 10 squishes",
+                                                      "prompt":  "Squish! The jelly wobbled back into shape.",
+                                                      "flavor":  "strawberry",
+                                                      "flavorLabel":  "Strawberry jelly",
+                                                      "faceSquished":  false,
+                                                      "jellyAnimations":  0,
+                                                      "jellyOpacity":  "1",
+                                                      "particles":  0,
+                                                      "rings":  0,
+                                                      "resetVisible":  true,
+                                                      "jellyBox":  {
+                                                                       "x":  529,
+                                                                       "y":  415,
+                                                                       "w":  222,
+                                                                       "h":  190
+                                                                   },
+                                                      "viewport":  "1280x900",
+                                                      "scrollWidth":  1280,
+                                                      "scrollHeight":  900,
+                                                      "visibleReset":  true,
+                                                      "externalRequests":  [
+
+                                                                           ]
+                                                  },
+                      "beforeResetMidBurst":  {
+                                                  "count":  "10",
+                                                  "percent":  "0%",
+                                                  "fillWidthStyle":  "0%",
+                                                  "meterNow":  "0",
+                                                  "meterText":  "0 of 10 squishes",
+                                                  "prompt":  "Pop! The jelly burst into droplets and bounced right back.",
+                                                  "flavor":  "peach",
+                                                  "flavorLabel":  "Peach jelly",
+                                                  "faceSquished":  true,
+                                                  "jellyAnimations":  1,
+                                                  "jellyOpacity":  "0.521886",
+                                                  "particles":  18,
+                                                  "rings":  1,
+                                                  "resetVisible":  true,
+                                                  "jellyBox":  {
+                                                                   "x":  556,
+                                                                   "y":  511,
+                                                                   "w":  167,
+                                                                   "h":  88
+                                                               },
+                                                  "viewport":  "1280x900",
+                                                  "scrollWidth":  1280,
+                                                  "scrollHeight":  900,
+                                                  "visibleReset":  true,
+                                                  "externalRequests":  [
+
+                                                                       ]
+                                              },
+                      "resetDuringBurst":  {
+                                               "count":  "0",
+                                               "percent":  "0%",
+                                               "fillWidthStyle":  "0%",
+                                               "meterNow":  "0",
+                                               "meterText":  "0 of 10 squishes",
+                                               "prompt":  "Tap, click, or press Enter on the jelly.",
+                                               "flavor":  "strawberry",
+                                               "flavorLabel":  "Strawberry jelly",
+                                               "faceSquished":  false,
+                                               "jellyAnimations":  0,
+                                               "jellyOpacity":  "1",
+                                               "particles":  0,
+                                               "rings":  0,
+                                               "resetVisible":  true,
+                                               "jellyBox":  {
+                                                                "x":  529,
+                                                                "y":  415,
+                                                                "w":  222,
+                                                                "h":  190
+                                                            },
+                                               "viewport":  "1280x900",
+                                               "scrollWidth":  1280,
+                                               "scrollHeight":  900,
+                                               "visibleReset":  true,
+                                               "externalRequests":  [
+
+                                                                    ]
+                                           },
+                      "afterBurstResetClick":  {
+                                                   "count":  "1",
+                                                   "percent":  "10%",
+                                                   "fillWidthStyle":  "10%",
+                                                   "meterNow":  "10",
+                                                   "meterText":  "1 of 10 squishes",
+                                                   "prompt":  "Squish! The jelly wobbled back into shape.",
+                                                   "flavor":  "strawberry",
+                                                   "flavorLabel":  "Strawberry jelly",
+                                                   "faceSquished":  true,
+                                                   "jellyAnimations":  1,
+                                                   "jellyOpacity":  "1",
+                                                   "particles":  0,
+                                                   "rings":  0,
+                                                   "resetVisible":  true,
+                                                   "jellyBox":  {
+                                                                    "x":  530,
+                                                                    "y":  409,
+                                                                    "w":  220,
+                                                                    "h":  195
+                                                                },
+                                                   "viewport":  "1280x900",
+                                                   "scrollWidth":  1280,
+                                                   "scrollHeight":  900,
+                                                   "visibleReset":  true,
+                                                   "externalRequests":  [
+
+                                                                        ]
+                                               },
+                      "afterBurstResetSettled":  {
+                                                     "count":  "1",
+                                                     "percent":  "10%",
+                                                     "fillWidthStyle":  "10%",
+                                                     "meterNow":  "10",
+                                                     "meterText":  "1 of 10 squishes",
+                                                     "prompt":  "Squish! The jelly wobbled back into shape.",
+                                                     "flavor":  "strawberry",
+                                                     "flavorLabel":  "Strawberry jelly",
+                                                     "faceSquished":  false,
+                                                     "jellyAnimations":  0,
+                                                     "jellyOpacity":  "1",
+                                                     "particles":  0,
+                                                     "rings":  0,
+                                                     "resetVisible":  true,
+                                                     "jellyBox":  {
+                                                                      "x":  529,
+                                                                      "y":  415,
+                                                                      "w":  222,
+                                                                      "h":  190
+                                                                  },
+                                                     "viewport":  "1280x900",
+                                                     "scrollWidth":  1280,
+                                                     "scrollHeight":  900,
+                                                     "visibleReset":  true,
+                                                     "externalRequests":  [
+
+                                                                          ]
+                                                 },
+                      "beforeRefresh":  {
+                                            "count":  "2",
+                                            "percent":  "20%",
+                                            "fillWidthStyle":  "20%",
+                                            "meterNow":  "20",
+                                            "meterText":  "2 of 10 squishes",
+                                            "prompt":  "Squish! The jelly wobbled back into shape.",
+                                            "flavor":  "strawberry",
+                                            "flavorLabel":  "Strawberry jelly",
+                                            "faceSquished":  true,
+                                            "jellyAnimations":  1,
+                                            "jellyOpacity":  "1",
+                                            "particles":  0,
+                                            "rings":  0,
+                                            "resetVisible":  true,
+                                            "jellyBox":  {
+                                                             "x":  526,
+                                                             "y":  418,
+                                                             "w":  227,
+                                                             "h":  187
+                                                         },
+                                            "viewport":  "1280x900",
+                                            "scrollWidth":  1280,
+                                            "scrollHeight":  900,
+                                            "visibleReset":  true,
+                                            "externalRequests":  [
+
+                                                                 ]
+                                        },
+                      "afterRefresh":  {
+                                           "count":  "0",
+                                           "percent":  "0%",
+                                           "fillWidthStyle":  "0%",
+                                           "meterNow":  "0",
+                                           "meterText":  "0 of 10 squishes",
+                                           "prompt":  "Tap, click, or press Enter on the jelly.",
+                                           "flavor":  "strawberry",
+                                           "flavorLabel":  "Strawberry jelly",
+                                           "faceSquished":  false,
+                                           "jellyAnimations":  0,
+                                           "jellyOpacity":  "1",
+                                           "particles":  0,
+                                           "rings":  0,
+                                           "resetVisible":  true,
+                                           "jellyBox":  {
+                                                            "x":  529,
+                                                            "y":  415,
+                                                            "w":  222,
+                                                            "h":  190
+                                                        },
+                                           "viewport":  "1280x900",
+                                           "scrollWidth":  1280,
+                                           "scrollHeight":  900,
+                                           "visibleReset":  true,
+                                           "externalRequests":  [
+
+                                                                ]
+                                       },
+                      "mobile":  {
+                                     "count":  "0",
+                                     "percent":  "0%",
+                                     "fillWidthStyle":  "0%",
+                                     "meterNow":  "0",
+                                     "meterText":  "0 of 10 squishes",
+                                     "prompt":  "Tap, click, or press Enter on the jelly.",
+                                     "flavor":  "strawberry",
+                                     "flavorLabel":  "Strawberry jelly",
+                                     "faceSquished":  false,
+                                     "jellyAnimations":  0,
+                                     "jellyOpacity":  "1",
+                                     "particles":  0,
+                                     "rings":  0,
+                                     "resetVisible":  true,
+                                     "jellyBox":  {
+                                                      "x":  102,
+                                                      "y":  360,
+                                                      "w":  186,
+                                                      "h":  164
+                                                  },
+                                     "viewport":  "390x844",
+                                     "scrollWidth":  390,
+                                     "scrollHeight":  844,
+                                     "visibleReset":  true,
+                                     "externalRequests":  [
+
+                                                          ]
+                                 },
+                      "mobileMid":  {
+                                        "count":  "1",
+                                        "percent":  "10%",
+                                        "fillWidthStyle":  "10%",
+                                        "meterNow":  "10",
+                                        "meterText":  "1 of 10 squishes",
+                                        "prompt":  "Squish! The jelly wobbled back into shape.",
+                                        "flavor":  "strawberry",
+                                        "flavorLabel":  "Strawberry jelly",
+                                        "faceSquished":  true,
+                                        "jellyAnimations":  1,
+                                        "jellyOpacity":  "1",
+                                        "particles":  0,
+                                        "rings":  0,
+                                        "resetVisible":  true,
+                                        "jellyBox":  {
+                                                         "x":  103,
+                                                         "y":  355,
+                                                         "w":  184,
+                                                         "h":  168
+                                                     },
+                                        "viewport":  "390x844",
+                                        "scrollWidth":  390,
+                                        "scrollHeight":  844,
+                                        "visibleReset":  true,
+                                        "externalRequests":  [
+
+                                                             ]
+                                    }
+                  },
+    "runtimeErrors":  [
+
+                      ]
+}
