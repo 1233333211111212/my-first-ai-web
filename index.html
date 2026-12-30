@@ -3,85 +3,254 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Squishy Break — a tiny strawberry jelly you can squish when your brain needs a wobble.">
+  <meta name="description" content="Squishy Break — a tiny squishy playground. Squish jellies, design your own shy little creature, win diamonds and collect gacha squishies.">
   <meta name="theme-color" content="#fff1f5">
   <title>Squishy Break — A Tiny Jelly Break</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="extras.css">
 </head>
 <body>
   <main class="app">
     <header class="hero">
-      <p class="eyebrow">A tiny jelly break</p>
+      <p class="eyebrow">A tiny squishy playground</p>
       <h1>Squishy <span>Break</span></h1>
-      <p class="tagline">When your brain needs a wobble, give the jelly a little squeeze.</p>
+      <p class="tagline">Squish, create, collect — because your brain deserves a wobble.</p>
     </header>
 
-    <section class="stage" aria-label="Squishy Break play area">
-      <div class="topbar">
-        <div class="status-block">
-          <p class="stage-label" id="flavor-label">Strawberry jelly</p>
-          <div class="meter-head">
-            <span class="meter-label" id="meter-label">Jiggle meter</span>
-            <span class="meter-percent" id="meter-percent">0%</span>
-          </div>
-          <div
-            class="meter-track"
-            id="jiggle-meter"
-            role="progressbar"
-            aria-labelledby="meter-label"
-            aria-valuemin="0"
-            aria-valuemax="100"
-            aria-valuenow="0"
-            aria-valuetext="0 of 10 squishes"
-          >
-            <div class="meter-fill" id="meter-fill"></div>
-          </div>
-        </div>
-        <div class="counter" aria-label="Number of squishes">
-          <span class="counter-label">Squishes</span>
-          <strong class="counter-value" id="squish-count">0</strong>
-        </div>
+    <div class="top-nav">
+      <nav class="tabs" role="tablist" aria-label="Squishy Break sections">
+        <button class="tab is-active" id="tab-play" type="button" role="tab" aria-selected="true" aria-controls="panel-play" data-tab="play"><span aria-hidden="true">🍮</span> 捏捏</button>
+        <button class="tab" id="tab-diy" type="button" role="tab" aria-selected="false" aria-controls="panel-diy" data-tab="diy"><span aria-hidden="true">🎨</span> DIY 工坊</button>
+        <button class="tab" id="tab-gacha" type="button" role="tab" aria-selected="false" aria-controls="panel-gacha" data-tab="gacha"><span aria-hidden="true">🎁</span> 抽奖</button>
+        <button class="tab" id="tab-collection" type="button" role="tab" aria-selected="false" aria-controls="panel-collection" data-tab="collection"><span aria-hidden="true">📖</span> 图鉴 <span class="tab-count" id="collection-badge">0/14</span></button>
+      </nav>
+      <div class="wallet" id="wallet" aria-label="Your diamonds">
+        <span class="wallet-gem" aria-hidden="true">💎</span>
+        <strong data-diamond-count>0</strong>
       </div>
-
-      <div class="jelly-zone">
-        <div class="plate" aria-hidden="true"></div>
-        <div class="jelly-shadow" id="jelly-shadow" aria-hidden="true"></div>
-
-        <button class="jelly" id="jelly" type="button" aria-label="Squish the jelly" data-flavor="strawberry">
-          <span class="topping" aria-hidden="true">
-            <span class="cream"></span>
-            <span class="cherry"></span>
-          </span>
-          <span class="shine shine-large" aria-hidden="true"></span>
-          <span class="shine shine-small" aria-hidden="true"></span>
-          <span class="face" aria-hidden="true">
-            <span class="eye eye-left"></span>
-            <span class="eye eye-right"></span>
-            <span class="cheek cheek-left"></span>
-            <span class="cheek cheek-right"></span>
-            <span class="mouth"></span>
-          </span>
-        </button>
-
-        <div class="burst-layer" id="burst-layer" aria-hidden="true"></div>
-
-        <p class="prompt" id="jelly-note" role="status" aria-live="polite">Tap, click, or press Enter on the jelly.</p>
-      </div>
-    </section>
-
-    <div class="controls">
-      <button class="reset-button" id="reset-button" type="button">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-          <path d="M4 12a8 8 0 1 0 2.35-5.65L4 8.7M4 4v4.7h4.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        <span>Reset jelly</span>
-      </button>
     </div>
 
-    <p class="footnote">No scores to chase. Just squish, breathe, repeat.</p>
+    <!-- ============================= PLAY ============================= -->
+    <section class="panel play-panel is-active" id="panel-play" data-panel="play" role="tabpanel" aria-labelledby="tab-play">
+      <div class="pet-picker-wrap">
+        <span class="picker-label">Play with</span>
+        <div class="pet-picker" id="pet-picker" aria-label="Choose a squishy to play with"></div>
+      </div>
+
+      <section class="stage" aria-label="Squishy Break play area">
+        <div class="topbar">
+          <div class="status-block">
+            <p class="stage-label" id="flavor-label">Strawberry jelly</p>
+            <div class="meter-head">
+              <span class="meter-label" id="meter-label">Jiggle meter</span>
+              <span class="meter-percent" id="meter-percent">0%</span>
+            </div>
+            <div
+              class="meter-track"
+              id="jiggle-meter"
+              role="progressbar"
+              aria-labelledby="meter-label"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              aria-valuetext="0 of 10 squishes"
+            >
+              <div class="meter-fill" id="meter-fill"></div>
+            </div>
+          </div>
+          <div class="counter" aria-label="Number of squishes">
+            <span class="counter-label">Squishes</span>
+            <strong class="counter-value" id="squish-count">0</strong>
+          </div>
+        </div>
+
+        <div class="jelly-zone">
+          <div class="plate" aria-hidden="true"></div>
+          <div class="jelly-shadow" id="jelly-shadow" aria-hidden="true"></div>
+
+          <button class="jelly" id="jelly" type="button" aria-label="Squish the jelly" data-flavor="strawberry" data-species="jelly" data-personality="chill" data-rarity="classic">
+            <span class="critter-extras" aria-hidden="true">
+              <span class="cat-ear cat-ear-left"></span>
+              <span class="cat-ear cat-ear-right"></span>
+              <span class="bunny-ear bunny-ear-left"></span>
+              <span class="bunny-ear bunny-ear-right"></span>
+              <span class="dino-plate dino-plate-1"></span>
+              <span class="dino-plate dino-plate-2"></span>
+              <span class="dino-plate dino-plate-3"></span>
+              <span class="dino-tail"></span>
+              <span class="ghost-arm ghost-arm-left"></span>
+              <span class="ghost-arm ghost-arm-right"></span>
+              <span class="alien-antenna alien-antenna-left"></span>
+              <span class="alien-antenna alien-antenna-right"></span>
+              <span class="slime-bubble slime-bubble-1"></span>
+              <span class="slime-bubble slime-bubble-2"></span>
+            </span>
+            <span class="topping" aria-hidden="true">
+              <span class="cream"></span>
+              <span class="cherry"></span>
+            </span>
+            <span class="shine shine-large" aria-hidden="true"></span>
+            <span class="shine shine-small" aria-hidden="true"></span>
+            <span class="face" aria-hidden="true">
+              <span class="brow brow-left"></span>
+              <span class="brow brow-right"></span>
+              <span class="eye eye-left"></span>
+              <span class="eye eye-right"></span>
+              <span class="cheek cheek-left"></span>
+              <span class="cheek cheek-right"></span>
+              <span class="mouth"></span>
+            </span>
+          </button>
+
+          <div class="burst-layer" id="burst-layer" aria-hidden="true"></div>
+
+          <p class="prompt" id="jelly-note" role="status" aria-live="polite">Tap, click, or press Enter on the jelly.</p>
+        </div>
+      </section>
+
+      <div class="controls">
+        <button class="reset-button" id="reset-button" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+            <path d="M4 12a8 8 0 1 0 2.35-5.65L4 8.7M4 4v4.7h4.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Reset jelly</span>
+        </button>
+        <span class="reward-chip" id="reward-chip" title="Every 5 bursts in the Squish area earns 1 diamond">
+          <span aria-hidden="true">💎</span> Burst 5 → 1 diamond <strong id="burst-progress-text">0/5</strong>
+        </span>
+      </div>
+
+      <p class="footnote">No scores to chase. Just squish, breathe, repeat — and maybe get lucky.</p>
+    </section>
+
+    <!-- ============================= DIY ============================= -->
+    <section class="panel diy-panel" id="panel-diy" data-panel="diy" role="tabpanel" aria-labelledby="tab-diy" hidden>
+      <header class="panel-heading">
+        <p class="eyebrow">Create your own</p>
+        <h2>DIY 捏捏工坊</h2>
+        <p>选外形、配色、性格和大小，做一只只属于你的捏捏。只能是可爱的动物、幻想生物或小物件——<strong>不可以捏人</strong>，除此之外都欢迎！</p>
+      </header>
+
+      <div class="diy-layout">
+        <div class="diy-preview-card">
+          <div class="diy-preview-top">
+            <span class="diy-preview-tag">Live preview</span>
+            <span class="diy-preview-title" id="diy-preview-title">Peach Kitty</span>
+          </div>
+          <div class="diy-preview-stage">
+            <div class="diy-plate" aria-hidden="true"></div>
+            <div class="diy-preview-shadow" aria-hidden="true"></div>
+            <button class="jelly diy-preview-pet" id="diy-preview-pet" type="button" aria-label="Poke your DIY preview"></button>
+          </div>
+          <p class="diy-preview-note" id="diy-preview-note" role="status" aria-live="polite">Eep... p-please be gentle with me.</p>
+          <p class="diy-preview-hint">点它试试性格！预览免费，不会消耗次数或钻石。</p>
+        </div>
+
+        <div class="diy-form">
+          <fieldset class="form-group">
+            <legend><span>1</span> 外形 <small>非人类专属</small></legend>
+            <div class="option-grid species-grid" id="diy-species-options"></div>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend><span>2</span> 配色</legend>
+            <div class="option-grid palette-grid" id="diy-palette-options"></div>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend><span>3</span> 性格 <small>戳一戳会不一样哦</small></legend>
+            <div class="option-grid personality-grid" id="diy-personality-options"></div>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend><span>4</span> 大小</legend>
+            <div class="option-grid size-grid" id="diy-size-options"></div>
+          </fieldset>
+
+          <div class="diy-name-row">
+            <label for="diy-name">5 名字（可选）</label>
+            <input id="diy-name" type="text" maxlength="16" placeholder="例如：害羞小桃猫" autocomplete="off">
+          </div>
+
+          <button class="save-diy-btn" id="save-diy-btn" type="button">✨ 保存我的捏捏</button>
+        </div>
+      </div>
+
+      <section class="saved-section" aria-labelledby="saved-title">
+        <div class="saved-heading">
+          <h3 id="saved-title">我的捏捏</h3>
+          <span class="saved-count" id="saved-count">0 / 12</span>
+        </div>
+        <div class="saved-grid" id="diy-saved-list"></div>
+      </section>
+    </section>
+
+    <!-- ============================= GACHA ============================= -->
+    <section class="panel gacha-panel" id="panel-gacha" data-panel="gacha" role="tabpanel" aria-labelledby="tab-gacha" hidden>
+      <header class="panel-heading">
+        <p class="eyebrow">Mystery capsule</p>
+        <h2>捏捏扭蛋机 <span class="heading-accent">Gacha</span></h2>
+        <p>每一颗扭蛋里都住着一只不同的捏捏。抽一次消耗 <strong>1 颗 💎</strong>；抽到的捏捏会永久收录进图鉴。</p>
+      </header>
+
+      <div class="gacha-layout">
+        <div class="gacha-machine-wrap">
+          <div class="gacha-machine" id="gacha-machine" aria-hidden="true">
+            <div class="machine-dome">
+              <span class="machine-shine"></span>
+              <span class="capsule capsule-1"></span>
+              <span class="capsule capsule-2"></span>
+              <span class="capsule capsule-3"></span>
+              <span class="capsule capsule-4"></span>
+              <span class="capsule capsule-5"></span>
+              <span class="capsule capsule-6"></span>
+              <span class="capsule capsule-7"></span>
+              <span class="capsule capsule-8"></span>
+              <span class="capsule capsule-9"></span>
+              <span class="capsule capsule-10"></span>
+            </div>
+            <div class="machine-neck"></div>
+            <div class="machine-base">
+              <span class="machine-knob"></span>
+              <span class="machine-slot"></span>
+              <span class="machine-label">SQUISHY CAPSULE</span>
+            </div>
+          </div>
+          <button class="gacha-draw-btn" id="gacha-draw-btn" type="button">抽一发 <span aria-hidden="true">·</span> 1 💎</button>
+          <p class="gacha-wallet-line">我的钻石：<strong data-diamond-count>0</strong> 💎</p>
+        </div>
+
+        <div class="gacha-result-area" aria-live="polite">
+          <div class="gacha-empty" id="gacha-empty">
+            <div class="empty-capsule" aria-hidden="true">?</div>
+            <p class="empty-title">等待你的第一发扭蛋</p>
+            <p class="empty-desc">普通、稀有、史诗、传说——四种等级，十四只捏捏。<br>最稀有的传说级只有 <strong>3%</strong> 的机会出现！</p>
+          </div>
+          <div class="gacha-result" id="gacha-result" hidden></div>
+        </div>
+      </div>
+
+      <div class="gacha-odds" id="gacha-odds" aria-label="Rarity probabilities"></div>
+      <p class="gacha-message" id="gacha-message" role="status" aria-live="polite">每在「捏捏」主界面爆开 5 次，就能自动获得 1 颗 💎。</p>
+    </section>
+
+    <!-- ============================= COLLECTION ============================= -->
+    <section class="panel collection-panel" id="panel-collection" data-panel="collection" role="tabpanel" aria-labelledby="tab-collection" hidden>
+      <header class="panel-heading">
+        <p class="eyebrow">Your squishy dex</p>
+        <h2>捏捏图鉴 <span class="heading-accent">Collection</span></h2>
+        <p>抽到一只就会解锁对应的图鉴。重复抽到会累计拥有数量；点「去捏它」可以把图鉴里的捏捏带到主界面玩。</p>
+      </header>
+      <div class="collection-summary">
+        <span class="summary-pill">已收集 <strong id="collection-count">0</strong> / <span id="collection-total">14</span></span>
+        <span class="summary-rarities" id="collection-rarities"></span>
+      </div>
+      <div class="collection-grid" id="collection-grid"></div>
+    </section>
   </main>
 
+  <!-- MEGA SPLAT overlay -->
   <div
     class="mega-splat"
     id="mega-splat"
@@ -100,6 +269,9 @@
     </div>
   </div>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script src="app.js" defer></script>
+  <script src="extras.js" defer></script>
 </body>
 </html>

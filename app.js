@@ -1,10 +1,13 @@
-/* Squishy Break — Milestone 2: squish, jiggle meter, burst and reset. */
+/* Squishy Break — core play, squishy data, flavour visuals and the diamond economy. */
 (function () {
   "use strict";
 
   var SQUISHES_PER_BURST = 10;
   var MEGA_SPLAT_CHANCE = 0.25;
+  var BURSTS_PER_DIAMOND = 5;
   var INITIAL_NOTE = "Tap, click, or press Enter on the jelly.";
+  var SAVE_KEY = "squishyBreak.save.v3";
+
   var FLAVORS = [
     {
       id: "strawberry",
@@ -50,11 +53,338 @@
     }
   ];
 
+  var PALETTES = {};
+  FLAVORS.forEach(function (flavor) {
+    PALETTES[flavor.id] = flavor;
+  });
+  PALETTES.rainbow = {
+    id: "rainbow",
+    label: "Rainbow jelly",
+    ring: "#ffe08a",
+    colors: ["#ffd3e1", "#c38bff", "#7cb6ff", "#72ca70", "#ffe56b", "#fff7ef"]
+  };
+
+  var PALETTE_NAMES = {
+    strawberry: "草莓",
+    peach: "蜜桃",
+    matcha: "抹茶",
+    chocolate: "巧克力",
+    blueberry: "蓝莓",
+    lemon: "柠檬",
+    grape: "葡萄",
+    rainbow: "彩虹"
+  };
+
+  var SPECIES = {
+    jelly: { emoji: "🍮", label: "Jelly 果冻" },
+    cat: { emoji: "🐱", label: "Kitty 猫猫" },
+    bunny: { emoji: "🐰", label: "Bunny 兔兔" },
+    dino: { emoji: "🦕", label: "Dino 小恐龙" },
+    ghost: { emoji: "👻", label: "Ghost 幽灵" },
+    alien: { emoji: "👽", label: "Alien 外星仔" },
+    slime: { emoji: "💧", label: "Slime 史莱姆" }
+  };
+
+  var SIZES = {
+    small: { label: "Pocket", zh: "迷你", scale: 0.78 },
+    medium: { label: "Classic", zh: "标准", scale: 1 },
+    large: { label: "Jumbo", zh: "超大", scale: 1.28 }
+  };
+
+  var PERSONALITIES = {
+    chill: {
+      label: "Chill",
+      zh: "佛系",
+      emoji: "😌",
+      description: "软乎乎，慢慢回弹，不慌不忙。",
+      threshold: 10,
+      meter: "Jiggle meter",
+      initial: "Tap, click, or press Enter on the jelly.",
+      prompts: [
+        "Wobble...",
+        "Nice and squishy.",
+        "Calm jiggle.",
+        "Boing, softly.",
+        "So cozy.",
+        "Wobble wobble.",
+        "Jiggle, jiggle.",
+        "Softly squished.",
+        "One more calm wobble."
+      ],
+      burstPrompt: "Pop! The jelly burst into droplets and bounced right back."
+    },
+    giggly: {
+      label: "Giggly",
+      zh: "爱笑",
+      emoji: "😆",
+      description: "一戳就笑，咯咯笑到自己爆开。",
+      threshold: 8,
+      meter: "Giggle meter",
+      initial: "Poke me — I love a good giggle!",
+      prompts: [
+        "Hehe! That tickles!",
+        "Giggle giggle!",
+        "Hee hee, again!",
+        "My tummy is giggling!",
+        "I'm giggling so much!",
+        "Can't stop laughing!",
+        "One more giggle and I'll pop!"
+      ],
+      burstPrompt: "HAHA! I giggled so hard I popped!"
+    },
+    shy: {
+      label: "Shy",
+      zh: "害羞",
+      emoji: "😳",
+      description: "越戳越脸红、越躲闪，害羞到极点就爆开。",
+      threshold: 5,
+      meter: "Shyness",
+      initial: "Eep... p-please be gentle with me.",
+      prompts: [
+        "Eep! A little poke...",
+        "Oh no, you're looking at me...",
+        "My cheeks are getting so warm!",
+        "I-I can't take any more shyness!"
+      ],
+      burstPrompt: "KYAAA! Too shy — I burst into a cloud of blush!"
+    },
+    grumpy: {
+      label: "Grumpy",
+      zh: "臭脸",
+      emoji: "😤",
+      description: "眉头越皱越紧，气鼓鼓地憋到炸毛。",
+      threshold: 8,
+      meter: "Grump meter",
+      initial: "Hmph. Go ahead, poke me. I dare you.",
+      prompts: [
+        "Hmph! Don't poke me.",
+        "Hey! That's annoying!",
+        "Grr... my eyebrows are twitching!",
+        "I'm getting really grumpy now!",
+        "One more poke and I'll blow!",
+        "You're asking for trouble!",
+        "Hmph! Last warning!"
+      ],
+      burstPrompt: "GRRR! That's it — I blew my top!"
+    }
+  };
+
+  var RARITY_ORDER = ["common", "rare", "epic", "legendary"];
+  var RARITIES = {
+    common: { label: "Common", zh: "普通", rate: 0.55 },
+    rare: { label: "Rare", zh: "稀有", rate: 0.3 },
+    epic: { label: "Epic", zh: "史诗", rate: 0.12 },
+    legendary: { label: "Legendary", zh: "传说", rate: 0.03 }
+  };
+
+  var GACHA_POOL = [
+    { id: "berry-jelly", name: "Berry Jelly", species: "jelly", palette: "strawberry", personality: "chill", size: "medium", rarity: "common" },
+    { id: "bubble-slime", name: "Bubble Slime", species: "slime", palette: "blueberry", personality: "giggly", size: "small", rarity: "common" },
+    { id: "cotton-bun", name: "Cotton Bun", species: "bunny", palette: "strawberry", personality: "shy", size: "small", rarity: "common" },
+    { id: "mochi-cat", name: "Mochi Cat", species: "cat", palette: "peach", personality: "chill", size: "medium", rarity: "common" },
+    { id: "sprout-dino", name: "Sprout Dino", species: "dino", palette: "matcha", personality: "giggly", size: "small", rarity: "common" },
+    { id: "cocoa-cat", name: "Cocoa Cat", species: "cat", palette: "chocolate", personality: "grumpy", size: "large", rarity: "rare" },
+    { id: "lavender-bun", name: "Lavender Bun", species: "bunny", palette: "grape", personality: "shy", size: "medium", rarity: "rare" },
+    { id: "marshmallow-boo", name: "Marshmallow Boo", species: "ghost", palette: "blueberry", personality: "shy", size: "medium", rarity: "rare" },
+    { id: "taro-alien", name: "Taro Alien", species: "alien", palette: "grape", personality: "giggly", size: "small", rarity: "rare" },
+    { id: "galaxy-cat", name: "Galaxy Cat", species: "cat", palette: "grape", personality: "chill", size: "large", rarity: "epic" },
+    { id: "aurora-boo", name: "Aurora Boo", species: "ghost", palette: "matcha", personality: "giggly", size: "large", rarity: "epic" },
+    { id: "sunny-pudding", name: "Sunny Pudding", species: "jelly", palette: "lemon", personality: "giggly", size: "large", rarity: "epic" },
+    { id: "starlight-boo", name: "Starlight Boo", species: "ghost", palette: "rainbow", personality: "shy", size: "large", rarity: "legendary" },
+    { id: "prism-pudding", name: "Prism Pudding", species: "jelly", palette: "rainbow", personality: "giggly", size: "large", rarity: "legendary" }
+  ];
+
+  var GACHA_BY_ID = {};
+  GACHA_POOL.forEach(function (pet) {
+    GACHA_BY_ID[pet.id] = pet;
+  });
+
+  var CLASSIC_PET = {
+    id: "classic",
+    name: "Classic Jelly",
+    species: "jelly",
+    palette: "strawberry",
+    personality: "chill",
+    size: "medium",
+    rarity: "classic",
+    isClassic: true
+  };
+
+  function freshSave() {
+    return {
+      diamonds: 0,
+      burstProgress: 0,
+      totalBursts: 0,
+      owned: {},
+      drawnTotal: 0,
+      custom: []
+    };
+  }
+
+  function cleanInt(value, fallback, maximum) {
+    var number = Number(value);
+    if (!Number.isFinite(number) || number < 0) {
+      return fallback;
+    }
+    number = Math.floor(number);
+    if (typeof maximum === "number") {
+      number = Math.min(number, maximum);
+    }
+    return number;
+  }
+
+  function sanitizePet(raw) {
+    if (!raw || typeof raw !== "object") {
+      return null;
+    }
+    var species = Object.prototype.hasOwnProperty.call(SPECIES, raw.species) ? raw.species : "jelly";
+    var palette = Object.prototype.hasOwnProperty.call(PALETTES, raw.palette) ? raw.palette : "strawberry";
+    var personality = Object.prototype.hasOwnProperty.call(PERSONALITIES, raw.personality) ? raw.personality : "chill";
+    var size = Object.prototype.hasOwnProperty.call(SIZES, raw.size) ? raw.size : "medium";
+    var name = String(raw.name || "My Squishy").replace(/\s+/g, " ").trim().slice(0, 16) || "My Squishy";
+    return {
+      id: String(raw.id || ""),
+      name: name,
+      species: species,
+      palette: palette,
+      personality: personality,
+      size: size,
+      rarity: "diy",
+      createdAt: cleanInt(raw.createdAt, 0)
+    };
+  }
+
+  function loadSave() {
+    var base = freshSave();
+    try {
+      var raw = window.localStorage.getItem(SAVE_KEY);
+      if (!raw) {
+        return base;
+      }
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") {
+        return base;
+      }
+      base.diamonds = cleanInt(parsed.diamonds, 0);
+      base.burstProgress = cleanInt(parsed.burstProgress, 0, BURSTS_PER_DIAMOND - 1);
+      base.totalBursts = cleanInt(parsed.totalBursts, 0);
+      base.drawnTotal = cleanInt(parsed.drawnTotal, 0);
+      if (parsed.owned && typeof parsed.owned === "object") {
+        Object.keys(parsed.owned).forEach(function (id) {
+          if (GACHA_BY_ID[id]) {
+            var count = cleanInt(parsed.owned[id], 0, 9999);
+            if (count > 0) {
+              base.owned[id] = count;
+            }
+          }
+        });
+      }
+      if (Array.isArray(parsed.custom)) {
+        base.custom = parsed.custom
+          .slice(0, 12)
+          .map(sanitizePet)
+          .filter(function (pet) { return pet && pet.id; });
+      }
+      return base;
+    } catch (error) {
+      return base;
+    }
+  }
+
+  var save = loadSave();
+
+  function persistSave() {
+    try {
+      window.localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+    } catch (error) {
+      /* Private browsing or blocked storage: the page still works in memory. */
+    }
+  }
+
+  function getPetById(id) {
+    if (id === "classic") {
+      return CLASSIC_PET;
+    }
+    if (GACHA_BY_ID[id]) {
+      return GACHA_BY_ID[id];
+    }
+    for (var i = 0; i < save.custom.length; i += 1) {
+      if (save.custom[i].id === id) {
+        return save.custom[i];
+      }
+    }
+    return null;
+  }
+
+  function petInnerHTML() {
+    return [
+      '<span class="critter-extras" aria-hidden="true">',
+      '<span class="cat-ear cat-ear-left"></span>',
+      '<span class="cat-ear cat-ear-right"></span>',
+      '<span class="bunny-ear bunny-ear-left"></span>',
+      '<span class="bunny-ear bunny-ear-right"></span>',
+      '<span class="dino-plate dino-plate-1"></span>',
+      '<span class="dino-plate dino-plate-2"></span>',
+      '<span class="dino-plate dino-plate-3"></span>',
+      '<span class="dino-tail"></span>',
+      '<span class="ghost-arm ghost-arm-left"></span>',
+      '<span class="ghost-arm ghost-arm-right"></span>',
+      '<span class="alien-antenna alien-antenna-left"></span>',
+      '<span class="alien-antenna alien-antenna-right"></span>',
+      '<span class="slime-bubble slime-bubble-1"></span>',
+      '<span class="slime-bubble slime-bubble-2"></span>',
+      '</span>',
+      '<span class="topping" aria-hidden="true">',
+      '<span class="cream"></span>',
+      '<span class="cherry"></span>',
+      '</span>',
+      '<span class="shine shine-large" aria-hidden="true"></span>',
+      '<span class="shine shine-small" aria-hidden="true"></span>',
+      '<span class="face" aria-hidden="true">',
+      '<span class="brow brow-left"></span>',
+      '<span class="brow brow-right"></span>',
+      '<span class="eye eye-left"></span>',
+      '<span class="eye eye-right"></span>',
+      '<span class="cheek cheek-left"></span>',
+      '<span class="cheek cheek-right"></span>',
+      '<span class="mouth"></span>',
+      '</span>'
+    ].join("");
+  }
+
+  function sizeScale(pet) {
+    var entry = SIZES[pet && pet.size];
+    return entry ? entry.scale : 1;
+  }
+
+  function safeAttr(value, map, fallback) {
+    var text = String(value || "");
+    return Object.prototype.hasOwnProperty.call(map, text) ? text : fallback;
+  }
+
+  function avatarHTML(pet, factor) {
+    var species = safeAttr(pet && pet.species, SPECIES, "jelly");
+    var palette = safeAttr(pet && pet.palette, PALETTES, "strawberry");
+    var personality = safeAttr(pet && pet.personality, PERSONALITIES, "chill");
+    var rarity = pet && pet.rarity ? String(pet.rarity) : "diy";
+    if (!/^[a-z]+$/.test(rarity)) {
+      rarity = "diy";
+    }
+    var scale = sizeScale(pet) * (typeof factor === "number" ? factor : 1);
+    var boxWidth = Math.round(222 * scale);
+    var boxHeight = Math.round(190 * scale);
+    return '<span class="pet-avatar rarity-' + rarity + '" aria-hidden="true" style="--avatar-w:' + boxWidth + 'px;--avatar-h:' + boxHeight + 'px">' +
+      '<span class="jelly pet-static" data-species="' + species + '" data-flavor="' + palette +
+      '" data-personality="' + personality + '" data-rarity="' + rarity +
+      '" style="--pet-scale:' + scale.toFixed(3) + '">' + petInnerHTML() + "</span></span>";
+  }
+
   var jelly = document.getElementById("jelly");
   var shadow = document.getElementById("jelly-shadow");
   var countEl = document.getElementById("squish-count");
   var noteEl = document.getElementById("jelly-note");
   var flavorLabel = document.getElementById("flavor-label");
+  var meterLabel = document.getElementById("meter-label");
   var resetButton = document.getElementById("reset-button");
   var meter = document.getElementById("jiggle-meter");
   var meterFill = document.getElementById("meter-fill");
@@ -64,10 +394,13 @@
   var splatLayer = document.getElementById("splat-canvas");
   var wipeButton = document.getElementById("wipe-button");
   var appMain = document.querySelector(".app");
+  var petPicker = document.getElementById("pet-picker");
+  var toast = document.getElementById("toast");
 
   var totalSquishes = 0;
   var charge = 0;
   var flavorIndex = 0;
+  var activePet = CLASSIC_PET;
   var activeAnimation = null;
   var shadowAnimation = null;
   var reducedTimer = null;
@@ -75,6 +408,7 @@
   var splatEntry = null;
   var splatExit = null;
   var splatClosing = false;
+  var toastTimer = null;
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   var squishKeyframes = [
@@ -111,6 +445,124 @@
     { transform: "translateX(-50%) scaleX(1)", opacity: 0.62 }
   ];
 
+  function showToast(message) {
+    if (!toast) {
+      return;
+    }
+    toast.textContent = message;
+    toast.classList.remove("show");
+    void toast.offsetWidth;
+    toast.classList.add("show");
+    if (toastTimer !== null) {
+      window.clearTimeout(toastTimer);
+    }
+    toastTimer = window.setTimeout(function () {
+      toast.classList.remove("show");
+      toastTimer = null;
+    }, 2800);
+  }
+
+  function updateEconomyUI() {
+    var counters = document.querySelectorAll("[data-diamond-count]");
+    for (var i = 0; i < counters.length; i += 1) {
+      counters[i].textContent = String(save.diamonds);
+    }
+    var progress = document.getElementById("burst-progress-text");
+    if (progress) {
+      progress.textContent = save.burstProgress + "/" + BURSTS_PER_DIAMOND;
+    }
+  }
+
+  function awardBurstProgress() {
+    save.burstProgress += 1;
+    save.totalBursts += 1;
+    var earned = false;
+    if (save.burstProgress >= BURSTS_PER_DIAMOND) {
+      save.burstProgress = 0;
+      save.diamonds += 1;
+      earned = true;
+    }
+    persistSave();
+    updateEconomyUI();
+    if (earned) {
+      showToast("💎 +1 diamond! You popped 5 squishies. Time for the gacha!");
+    }
+  }
+
+  function activePersonality() {
+    if (activePet.isClassic) {
+      return PERSONALITIES.chill;
+    }
+    return PERSONALITIES[activePet.personality] || PERSONALITIES.chill;
+  }
+
+  function activeThreshold() {
+    return activePet.isClassic ? SQUISHES_PER_BURST : activePersonality().threshold;
+  }
+
+  function initialNote() {
+    return activePet.isClassic ? INITIAL_NOTE : activePersonality().initial;
+  }
+
+  function activePalette() {
+    if (activePet.isClassic) {
+      return FLAVORS[flavorIndex];
+    }
+    return PALETTES[activePet.palette] || PALETTES.strawberry;
+  }
+
+  function applyFlavor(index) {
+    flavorIndex = ((index % FLAVORS.length) + FLAVORS.length) % FLAVORS.length;
+    if (activePet.isClassic) {
+      var flavor = FLAVORS[flavorIndex];
+      jelly.setAttribute("data-flavor", flavor.id);
+      flavorLabel.textContent = flavor.label;
+    }
+  }
+
+  function advanceFlavor() {
+    if (activePet.isClassic) {
+      applyFlavor(flavorIndex + 1);
+    }
+  }
+
+  function paintActivePet() {
+    if (activePet.isClassic) {
+      jelly.setAttribute("data-species", "jelly");
+      jelly.setAttribute("data-personality", "chill");
+      jelly.setAttribute("data-rarity", "classic");
+      jelly.style.setProperty("--pet-scale", String(SIZES.medium.scale));
+      meterLabel.textContent = "Jiggle meter";
+      flavorLabel.textContent = FLAVORS[flavorIndex].label;
+      jelly.setAttribute("data-flavor", FLAVORS[flavorIndex].id);
+      jelly.setAttribute("aria-label", "Squish the jelly");
+    } else {
+      var species = safeAttr(activePet.species, SPECIES, "jelly");
+      var palette = safeAttr(activePet.palette, PALETTES, "strawberry");
+      var personality = safeAttr(activePet.personality, PERSONALITIES, "chill");
+      jelly.setAttribute("data-species", species);
+      jelly.setAttribute("data-flavor", palette);
+      jelly.setAttribute("data-personality", personality);
+      jelly.setAttribute("data-rarity", activePet.rarity || "diy");
+      jelly.style.setProperty("--pet-scale", String(sizeScale(activePet)));
+      flavorLabel.textContent = activePet.name;
+      meterLabel.textContent = PERSONALITIES[personality].meter;
+      jelly.setAttribute("aria-label", "Squish " + activePet.name);
+    }
+  }
+
+  function updateShyVisual(override) {
+    var level = 0;
+    if (!activePet.isClassic && activePet.personality === "shy") {
+      if (typeof override === "number") {
+        level = override;
+      } else {
+        level = charge / activePersonality().threshold;
+      }
+    }
+    jelly.style.setProperty("--shy", Math.max(0, Math.min(1, level)).toFixed(3));
+  }
+
   function stopCurrentAnimations() {
     if (activeAnimation) {
       activeAnimation.cancel();
@@ -127,24 +579,12 @@
   }
 
   function updateMeter() {
-    var percent = Math.round((charge / SQUISHES_PER_BURST) * 100);
+    var threshold = activeThreshold();
+    var percent = Math.round((charge / threshold) * 100);
     meterFill.style.width = percent + "%";
     meterPercent.textContent = percent + "%";
     meter.setAttribute("aria-valuenow", String(percent));
-    meter.setAttribute("aria-valuetext", charge + " of " + SQUISHES_PER_BURST + " squishes");
-  }
-
-  function applyFlavor(index) {
-    flavorIndex = index;
-    var flavor = FLAVORS[flavorIndex];
-    jelly.setAttribute("data-flavor", flavor.id);
-    if (flavorLabel) {
-      flavorLabel.textContent = flavor.label;
-    }
-  }
-
-  function advanceFlavor() {
-    applyFlavor((flavorIndex + 1) % FLAVORS.length);
+    meter.setAttribute("aria-valuetext", charge + " of " + threshold + " squishes");
   }
 
   function popCounter() {
@@ -377,6 +817,9 @@
       reducedTimer = window.setTimeout(function () {
         reducedTimer = null;
         jelly.classList.remove("is-squished");
+        if (!activePet.isClassic && activePet.personality === "shy") {
+          updateShyVisual();
+        }
         if (isMega) {
           showMegaSplat(burstFlavor);
         }
@@ -401,9 +844,12 @@
       if (activeAnimation === animation) {
         activeAnimation = null;
         jelly.classList.remove("is-squished");
+        if (!activePet.isClassic && activePet.personality === "shy") {
+          updateShyVisual();
+        }
       }
     }).catch(function () {
-      /* Cancelled by a newer interaction or by Reset. */
+      /* Cancelled by a newer interaction, a pet switch or Reset. */
     });
 
     var timer = window.setTimeout(function () {
@@ -507,45 +953,141 @@
     }
   }
 
+  function pokePrompt() {
+    if (activePet.isClassic) {
+      return "Squish! The jelly wobbled back into shape.";
+    }
+    var personality = activePersonality();
+    var index = Math.max(0, Math.min(charge - 1, personality.prompts.length - 1));
+    return personality.prompts[index];
+  }
+
+  function burstPrompt(isMega) {
+    if (isMega) {
+      return "MEGA SPLAT! That one went everywhere — wipe the screen to meet your new squishy.";
+    }
+    if (activePet.isClassic) {
+      return "Pop! The jelly burst into droplets and bounced right back.";
+    }
+    return activePersonality().burstPrompt;
+  }
+
   function handleSquish() {
+    var threshold = activeThreshold();
     totalSquishes += 1;
     charge += 1;
 
-    var willBurst = charge >= SQUISHES_PER_BURST;
+    var willBurst = charge >= threshold;
     if (willBurst) {
       charge = 0;
     }
 
     countEl.textContent = String(totalSquishes);
     updateMeter();
+    updateShyVisual(willBurst && !activePet.isClassic && activePet.personality === "shy" ? 1 : undefined);
     popCounter();
 
     if (willBurst) {
-      var burstFlavor = FLAVORS[flavorIndex];
+      var burstFlavor = activePalette();
       var isMega = Math.random() < MEGA_SPLAT_CHANCE;
-      noteEl.textContent = isMega
-        ? "MEGA SPLAT! That one went everywhere — wipe the screen to meet your new jelly."
-        : "Pop! The jelly burst into droplets and bounced right back.";
+      noteEl.textContent = burstPrompt(isMega);
+      awardBurstProgress();
       playBurst(burstFlavor, isMega);
     } else {
-      noteEl.textContent = "Squish! The jelly wobbled back into shape.";
+      noteEl.textContent = pokePrompt();
       playSquish();
     }
   }
 
-  function resetEverything() {
+  function updatePetPicker() {
+    if (!petPicker) {
+      return;
+    }
+    petPicker.replaceChildren();
+    var pets = [CLASSIC_PET];
+    GACHA_POOL.forEach(function (item) {
+      if (save.owned[item.id] > 0) {
+        pets.push(item);
+      }
+    });
+    save.custom.forEach(function (item) {
+      pets.push(item);
+    });
+    pets.forEach(function (pet) {
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "pet-chip rarity-" + (pet.rarity || "diy");
+      if (activePet && activePet.id === pet.id) {
+        chip.classList.add("is-active");
+      }
+      chip.setAttribute("aria-pressed", activePet && activePet.id === pet.id ? "true" : "false");
+      chip.setAttribute("data-pet-id", pet.id);
+      var emoji = document.createElement("span");
+      emoji.className = "chip-emoji";
+      emoji.setAttribute("aria-hidden", "true");
+      emoji.textContent = pet.isClassic ? "🍓" : ((SPECIES[pet.species] && SPECIES[pet.species].emoji) || "✨");
+      var label = document.createElement("span");
+      label.className = "chip-label";
+      label.textContent = pet.isClassic ? "Classic Jelly" : pet.name;
+      chip.appendChild(emoji);
+      chip.appendChild(label);
+      chip.addEventListener("click", function () {
+        loadPet(pet);
+      });
+      petPicker.appendChild(chip);
+    });
+  }
+
+  function loadPet(pet) {
     stopCurrentAnimations();
     jelly.classList.remove("is-squished");
     clearBursts();
     hideMegaSplat(true);
+    activePet = pet || CLASSIC_PET;
+    if (activePet.isClassic) {
+      flavorIndex = 0;
+    }
     totalSquishes = 0;
     charge = 0;
     countEl.textContent = "0";
+    paintActivePet();
     updateMeter();
-    applyFlavor(0);
-    noteEl.textContent = INITIAL_NOTE;
+    updateShyVisual();
+    noteEl.textContent = initialNote();
+    updatePetPicker();
   }
 
+  function resetEverything() {
+    loadPet(activePet);
+  }
+
+  function animatePreviewPet(el, isBurst) {
+    if (!el || typeof el.animate !== "function" || reducedMotion.matches) {
+      if (el) {
+        el.classList.add("is-squished");
+        window.setTimeout(function () { el.classList.remove("is-squished"); }, isBurst ? 220 : 180);
+      }
+      return;
+    }
+    if (el.__previewAnimation) {
+      el.__previewAnimation.cancel();
+      el.__previewAnimation = null;
+    }
+    el.classList.add("is-squished");
+    var animation = el.animate(isBurst ? burstKeyframes : squishKeyframes, {
+      duration: isBurst ? 840 : 620,
+      easing: isBurst ? "ease-in-out" : "cubic-bezier(0.25, 0.8, 0.35, 1)"
+    });
+    el.__previewAnimation = animation;
+    animation.finished.then(function () {
+      if (el.__previewAnimation === animation) {
+        el.__previewAnimation = null;
+        el.classList.remove("is-squished");
+      }
+    }).catch(function () {});
+  }
+
+  jelly.innerHTML = petInnerHTML();
   jelly.addEventListener("click", handleSquish);
   resetButton.addEventListener("click", resetEverything);
   if (megaSplat) {
@@ -559,6 +1101,35 @@
     }
   });
 
-  updateMeter();
-  applyFlavor(0);
+  updateEconomyUI();
+  loadPet(CLASSIC_PET);
+
+  window.SquishyBreak = {
+    data: {
+      FLAVORS: FLAVORS,
+      PALETTES: PALETTES,
+      PALETTE_NAMES: PALETTE_NAMES,
+      SPECIES: SPECIES,
+      SIZES: SIZES,
+      PERSONALITIES: PERSONALITIES,
+      RARITIES: RARITIES,
+      RARITY_ORDER: RARITY_ORDER,
+      GACHA_POOL: GACHA_POOL,
+      CLASSIC_PET: CLASSIC_PET,
+      BURSTS_PER_DIAMOND: BURSTS_PER_DIAMOND,
+      MEGA_SPLAT_CHANCE: MEGA_SPLAT_CHANCE,
+      SAVE_KEY: SAVE_KEY
+    },
+    getSave: function () { return save; },
+    persistSave: persistSave,
+    updateEconomyUI: updateEconomyUI,
+    getPetById: getPetById,
+    getActivePet: function () { return activePet; },
+    loadPet: loadPet,
+    refreshPetPicker: updatePetPicker,
+    avatarHTML: avatarHTML,
+    petInnerHTML: petInnerHTML,
+    showToast: showToast,
+    animatePreviewPet: animatePreviewPet
+  };
 })();

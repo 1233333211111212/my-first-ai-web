@@ -1,0 +1,779 @@
+﻿{
+    "summary":  {
+                    "passed":  45,
+                    "failed":  0,
+                    "total":  45
+                },
+    "assertions":  [
+                       {
+                           "check":  "Fresh save starts with 0 diamonds and 0/5 burst progress",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Play page fits 1280x900 with no overflow",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "DIY offers 7 non-human species, 7 palettes, 4 personalities, 3 sizes",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Dex starts with 14 locked cards",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Gacha odds show four tiers",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "50 classic squishes = 5 bursts = exactly 1 diamond",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Diamond counters and burst progress UI update",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Diamond earning toast announces the reward",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "First gacha draw costs exactly 1 diamond",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Forced Epic roll reveals Galaxy Cat as a new card",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Drawn pet is added to save, picker and dex badge",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Drawing with 0 diamonds is rejected with a helpful message",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Common roll reveals Berry Jelly and unlocks it",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Rare roll reveals Lavender Bun and unlocks it",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Legendary roll reveals Prism Pudding and unlocks it",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Duplicate draw increments owned count, shows ×2, unlocks no new card",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Dex shows 4 owned cards and 10 locked silhouettes",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Dex tracks duplicates and rarity progress",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "“去捏它” loads Galaxy Cat into the play tab",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Drawn pet is really playable",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Reset on a drawn pet keeps that pet active",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "DIY has exactly the seven non-human species and no human option",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "DIY has 4 personalities and 3 sizes",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Default preview is a shy peach kitty",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Shy preview escalates blush level 0.2→0.4→0.6→0.8 with changing lines",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Shy preview bursts on the 5th poke and costs nothing",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Shy preview recovers after the burst animation",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Giggly personality has its own reaction",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Grumpy personality has its own reaction",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "DIY size changes are visible: Pocket 0.78, Jumbo 1.28",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "DIY choices update live preview to a large grape shy bunny named 害羞小兔",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "DIY save stores one custom pet in localStorage with all chosen traits",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Saved list and pet picker show the new bunny",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "“去捏它” loads the custom bunny into the main play tab",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Real shy bunny gets more shy with each poke: 20→80% and escalating lines",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "5th poke makes the shy bunny burst from embarrassment",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Custom bunny burst advances diamond progress by one",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Shy bunny returns calm after bursting, still the same pet",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Next poke after the burst starts the shy cycle again",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Reset on custom bunny keeps it active but clears its poke state",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Reset does not erase earned diamonds or burst progress",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Diamonds, burst progress, gacha dex and DIY pet survive a page refresh",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Reloaded picker and dex reflect everything owned",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "Deleting a DIY pet removes it from save, list and picker",
+                           "pass":  true,
+                           "detail":  ""
+                       },
+                       {
+                           "check":  "All four panels fit a 390px mobile viewport without horizontal overflow",
+                           "pass":  true,
+                           "detail":  ""
+                       }
+                   ],
+    "snapshots":  {
+                      "initial":  {
+                                      "wallet":  [
+                                                     "0",
+                                                     "0"
+                                                 ],
+                                      "progress":  "0/5",
+                                      "activeTab":  "play",
+                                      "chips":  [
+                                                    "🍓Classic Jelly"
+                                                ],
+                                      "label":  "Strawberry jelly",
+                                      "meterLabel":  "Jiggle meter",
+                                      "save":  {
+                                                   "diamonds":  0,
+                                                   "burstProgress":  0,
+                                                   "totalBursts":  0,
+                                                   "owned":  {
+
+                                                             },
+                                                   "drawnTotal":  0,
+                                                   "custom":  [
+
+                                                              ]
+                                               },
+                                      "scrollH":  900,
+                                      "scrollW":  1280,
+                                      "species":  7,
+                                      "palettes":  7,
+                                      "personalities":  4,
+                                      "sizes":  3,
+                                      "dexCards":  14,
+                                      "dexBadge":  "0/14",
+                                      "odds":  [
+                                                   "普通 Common55% · 5 只",
+                                                   "稀有 Rare30% · 4 只",
+                                                   "史诗 Epic12% · 3 只",
+                                                   "传说 Legendary3% · 2 只"
+                                               ]
+                                  },
+                      "afterFiveBursts":  {
+                                              "save":  {
+                                                           "diamonds":  1,
+                                                           "burstProgress":  0,
+                                                           "totalBursts":  5,
+                                                           "owned":  {
+
+                                                                     },
+                                                           "drawnTotal":  0,
+                                                           "custom":  [
+
+                                                                      ]
+                                                       },
+                                              "wallet":  [
+                                                             "1",
+                                                             "1"
+                                                         ],
+                                              "progress":  "0/5",
+                                              "label":  "Lemon jelly",
+                                              "count":  "50",
+                                              "megaHidden":  true,
+                                              "toast":  "💎 +1 diamond! You popped 5 squishies. Time for the gacha!"
+                                          },
+                      "firstDraw":  {
+                                        "save":  {
+                                                     "diamonds":  0,
+                                                     "burstProgress":  0,
+                                                     "totalBursts":  5,
+                                                     "owned":  {
+                                                                   "galaxy-cat":  1
+                                                               },
+                                                     "drawnTotal":  1,
+                                                     "custom":  [
+
+                                                                ]
+                                                 },
+                                        "wallet":  [
+                                                       "0",
+                                                       "0"
+                                                   ],
+                                        "resultHidden":  false,
+                                        "name":  "Galaxy Cat",
+                                        "rarity":  "史诗 · EPIC",
+                                        "status":  "NEW! 新图鉴已收录 ✨",
+                                        "cls":  "gacha-result rarity-epic is-new",
+                                        "msg":  "🎉 抽到了 史诗 级「Galaxy Cat」！已花 1 💎，新图鉴已点亮。",
+                                        "chips":  [
+                                                      "🍓Classic Jelly",
+                                                      "🐱Galaxy Cat"
+                                                  ],
+                                        "badge":  "1/14"
+                                    },
+                      "drawWithNoDiamond":  {
+                                                "save":  {
+                                                             "diamonds":  0,
+                                                             "burstProgress":  0,
+                                                             "totalBursts":  5,
+                                                             "owned":  {
+                                                                           "galaxy-cat":  1
+                                                                       },
+                                                             "drawnTotal":  1,
+                                                             "custom":  [
+
+                                                                        ]
+                                                         },
+                                                "msg":  "💎 不够啦！去「捏捏」主界面再捏爆 5 次，就能换到 1 颗钻石。",
+                                                "toast":  "💎 还差 5 次爆开就能换 1 颗钻石啦！",
+                                                "name":  "Galaxy Cat"
+                                            },
+                      "drawCommon":  {
+                                         "save":  {
+                                                      "diamonds":  4,
+                                                      "burstProgress":  0,
+                                                      "totalBursts":  5,
+                                                      "owned":  {
+                                                                    "galaxy-cat":  1,
+                                                                    "berry-jelly":  1
+                                                                },
+                                                      "drawnTotal":  2,
+                                                      "custom":  [
+
+                                                                 ]
+                                                  },
+                                         "name":  "Berry Jelly",
+                                         "rarity":  "普通 · COMMON",
+                                         "status":  "NEW! 新图鉴已收录 ✨",
+                                         "cls":  "gacha-result rarity-common is-new",
+                                         "msg":  "🎉 抽到了 普通 级「Berry Jelly」！已花 1 💎，新图鉴已点亮。",
+                                         "badge":  "2/14",
+                                         "wallet":  [
+                                                        "4",
+                                                        "4"
+                                                    ]
+                                     },
+                      "drawRare":  {
+                                       "save":  {
+                                                    "diamonds":  3,
+                                                    "burstProgress":  0,
+                                                    "totalBursts":  5,
+                                                    "owned":  {
+                                                                  "galaxy-cat":  1,
+                                                                  "berry-jelly":  1,
+                                                                  "lavender-bun":  1
+                                                              },
+                                                    "drawnTotal":  3,
+                                                    "custom":  [
+
+                                                               ]
+                                                },
+                                       "name":  "Lavender Bun",
+                                       "rarity":  "稀有 · RARE",
+                                       "status":  "NEW! 新图鉴已收录 ✨",
+                                       "cls":  "gacha-result rarity-rare is-new",
+                                       "msg":  "🎉 抽到了 稀有 级「Lavender Bun」！已花 1 💎，新图鉴已点亮。",
+                                       "badge":  "3/14",
+                                       "wallet":  [
+                                                      "3",
+                                                      "3"
+                                                  ]
+                                   },
+                      "drawLegendary":  {
+                                            "save":  {
+                                                         "diamonds":  2,
+                                                         "burstProgress":  0,
+                                                         "totalBursts":  5,
+                                                         "owned":  {
+                                                                       "galaxy-cat":  1,
+                                                                       "berry-jelly":  1,
+                                                                       "lavender-bun":  1,
+                                                                       "prism-pudding":  1
+                                                                   },
+                                                         "drawnTotal":  4,
+                                                         "custom":  [
+
+                                                                    ]
+                                                     },
+                                            "name":  "Prism Pudding",
+                                            "rarity":  "传说 · LEGENDARY",
+                                            "status":  "NEW! 新图鉴已收录 ✨",
+                                            "cls":  "gacha-result rarity-legendary is-new",
+                                            "msg":  "🎉 抽到了 传说 级「Prism Pudding」！已花 1 💎，新图鉴已点亮。",
+                                            "badge":  "4/14",
+                                            "wallet":  [
+                                                           "2",
+                                                           "2"
+                                                       ]
+                                        },
+                      "drawDuplicate":  {
+                                            "save":  {
+                                                         "diamonds":  1,
+                                                         "burstProgress":  0,
+                                                         "totalBursts":  5,
+                                                         "owned":  {
+                                                                       "galaxy-cat":  1,
+                                                                       "berry-jelly":  1,
+                                                                       "lavender-bun":  1,
+                                                                       "prism-pudding":  2
+                                                                   },
+                                                         "drawnTotal":  5,
+                                                         "custom":  [
+
+                                                                    ]
+                                                     },
+                                            "name":  "Prism Pudding",
+                                            "rarity":  "传说 · LEGENDARY",
+                                            "status":  "重复获得 · 图鉴拥有 ×2，闪亮度 +1",
+                                            "cls":  "gacha-result rarity-legendary is-duplicate",
+                                            "msg":  "🎉 抽到了 传说 级「Prism Pudding」！已花 1 💎，重复获得已累计为 ×2。",
+                                            "badge":  "4/14",
+                                            "wallet":  [
+                                                           "1",
+                                                           "1"
+                                                       ]
+                                        },
+                      "collection":  {
+                                         "owned":  [
+                                                       {
+                                                           "id":  "berry-jelly",
+                                                           "name":  "Berry Jelly",
+                                                           "count":  "×1",
+                                                           "rarity":  "普通 · Common"
+                                                       },
+                                                       {
+                                                           "id":  "lavender-bun",
+                                                           "name":  "Lavender Bun",
+                                                           "count":  "×1",
+                                                           "rarity":  "稀有 · Rare"
+                                                       },
+                                                       {
+                                                           "id":  "galaxy-cat",
+                                                           "name":  "Galaxy Cat",
+                                                           "count":  "×1",
+                                                           "rarity":  "史诗 · Epic"
+                                                       },
+                                                       {
+                                                           "id":  "prism-pudding",
+                                                           "name":  "Prism Pudding",
+                                                           "count":  "×2",
+                                                           "rarity":  "传说 · Legendary"
+                                                       }
+                                                   ],
+                                         "locked":  10,
+                                         "count":  "4",
+                                         "badge":  "4/14",
+                                         "summary":  [
+                                                         "普通 Common 1/5",
+                                                         "稀有 Rare 1/4",
+                                                         "史诗 Epic 1/3",
+                                                         "传说 Legendary 1/2"
+                                                     ],
+                                         "scrollW":  1280
+                                     },
+                      "galaxyLoaded":  {
+                                           "tab":  "play",
+                                           "pet":  "galaxy-cat",
+                                           "label":  "Galaxy Cat",
+                                           "meter":  "Jiggle meter",
+                                           "species":  "cat",
+                                           "flavor":  "grape",
+                                           "personality":  "chill",
+                                           "rarity":  "epic",
+                                           "scale":  "1.28",
+                                           "count":  "0",
+                                           "prompt":  "Tap, click, or press Enter on the jelly.",
+                                           "chips":  [
+                                                         "🍓Classic Jelly",
+                                                         "🍮Berry Jelly",
+                                                         "🐰Lavender Bun",
+                                                         "🐱Galaxy Cat",
+                                                         "🍮Prism Pudding"
+                                                     ]
+                                       },
+                      "galaxyPoked":  {
+                                          "count":  "1",
+                                          "percent":  "10%",
+                                          "prompt":  "Wobble...",
+                                          "squished":  true,
+                                          "animations":  1
+                                      },
+                      "galaxyReset":  {
+                                          "pet":  "galaxy-cat",
+                                          "label":  "Galaxy Cat",
+                                          "count":  "0"
+                                      },
+                      "diyInitial":  {
+                                         "tab":  "diy",
+                                         "speciesList":  [
+                                                             "jelly",
+                                                             "cat",
+                                                             "bunny",
+                                                             "dino",
+                                                             "ghost",
+                                                             "alien",
+                                                             "slime"
+                                                         ],
+                                         "personalities":  [
+                                                               "chill",
+                                                               "giggly",
+                                                               "shy",
+                                                               "grumpy"
+                                                           ],
+                                         "sizes":  [
+                                                       "small",
+                                                       "medium",
+                                                       "large"
+                                                   ],
+                                         "heading":  "\n        Create your own\n        DIY 捏捏工坊\n        选外形、配色、性格和大小，做一只只属于你的捏捏。只能是可爱的动物、幻想生物或小物件——不可以捏人，除此之外都欢迎！\n      ",
+                                         "previewSpecies":  "cat",
+                                         "previewFlavor":  "peach",
+                                         "previewPersonality":  "shy",
+                                         "previewScale":  "1",
+                                         "previewTitle":  "蜜桃猫猫",
+                                         "previewNote":  "Eep... p-please be gentle with me.",
+                                         "scrollW":  1280
+                                     },
+                      "shyPreviewBurst":  {
+                                              "note":  "KYAAA! Too shy — I burst into a cloud of blush! ✨（预览免费）",
+                                              "shy":  "1.000",
+                                              "squished":  true,
+                                              "save":  {
+                                                           "diamonds":  1,
+                                                           "burstProgress":  0,
+                                                           "totalBursts":  5,
+                                                           "owned":  {
+                                                                         "galaxy-cat":  1,
+                                                                         "berry-jelly":  1,
+                                                                         "lavender-bun":  1,
+                                                                         "prism-pudding":  2
+                                                                     },
+                                                           "drawnTotal":  5,
+                                                           "custom":  [
+
+                                                                      ]
+                                                       }
+                                          },
+                      "shyPreviewRecovered":  {
+                                                  "shy":  "0",
+                                                  "squished":  false
+                                              },
+                      "diyBuilt":  {
+                                       "species":  "bunny",
+                                       "flavor":  "grape",
+                                       "personality":  "shy",
+                                       "scale":  "1.28",
+                                       "title":  "害羞小兔",
+                                       "note":  "Eep... p-please be gentle with me."
+                                   },
+                      "saved":  {
+                                    "save":  {
+                                                 "diamonds":  1,
+                                                 "burstProgress":  0,
+                                                 "totalBursts":  5,
+                                                 "owned":  {
+                                                               "galaxy-cat":  1,
+                                                               "berry-jelly":  1,
+                                                               "lavender-bun":  1,
+                                                               "prism-pudding":  2
+                                                           },
+                                                 "drawnTotal":  5,
+                                                 "custom":  [
+                                                                {
+                                                                    "id":  "diy-mya5fcmt-grs9",
+                                                                    "name":  "害羞小兔",
+                                                                    "species":  "bunny",
+                                                                    "palette":  "grape",
+                                                                    "personality":  "shy",
+                                                                    "size":  "large",
+                                                                    "rarity":  "diy",
+                                                                    "createdAt":  1798635985589
+                                                                }
+                                                            ]
+                                             },
+                                    "count":  "1 / 12",
+                                    "cards":  [
+                                                  {
+                                                      "name":  "害羞小兔",
+                                                      "tag":  "DIY · Bunny 兔兔",
+                                                      "traits":  "害羞 Shy · 超大 · Jumbo"
+                                                  }
+                                              ],
+                                    "chips":  [
+                                                  "🍓Classic Jelly",
+                                                  "🍮Berry Jelly",
+                                                  "🐰Lavender Bun",
+                                                  "🐱Galaxy Cat",
+                                                  "🍮Prism Pudding",
+                                                  "🐰害羞小兔"
+                                              ],
+                                    "toast":  "✨ 已保存「害羞小兔」到我的捏捏！去捏它试试吧。",
+                                    "titleAfterSave":  "葡萄兔兔"
+                                },
+                      "bunnyLoaded":  {
+                                          "tab":  "play",
+                                          "petId":  "diy-mya5fcmt-grs9",
+                                          "label":  "害羞小兔",
+                                          "meter":  "Shyness",
+                                          "species":  "bunny",
+                                          "flavor":  "grape",
+                                          "personality":  "shy",
+                                          "scale":  "1.28",
+                                          "prompt":  "Eep... p-please be gentle with me.",
+                                          "count":  "0"
+                                      },
+                      "bunnyBurstMid":  {
+                                            "count":  "5",
+                                            "prompt":  "KYAAA! Too shy — I burst into a cloud of blush!",
+                                            "percent":  "0%",
+                                            "squished":  true,
+                                            "animations":  1,
+                                            "save":  {
+                                                         "diamonds":  1,
+                                                         "burstProgress":  1,
+                                                         "totalBursts":  6,
+                                                         "owned":  {
+                                                                       "galaxy-cat":  1,
+                                                                       "berry-jelly":  1,
+                                                                       "lavender-bun":  1,
+                                                                       "prism-pudding":  2
+                                                                   },
+                                                         "drawnTotal":  5,
+                                                         "custom":  [
+                                                                        {
+                                                                            "id":  "diy-mya5fcmt-grs9",
+                                                                            "name":  "害羞小兔",
+                                                                            "species":  "bunny",
+                                                                            "palette":  "grape",
+                                                                            "personality":  "shy",
+                                                                            "size":  "large",
+                                                                            "rarity":  "diy",
+                                                                            "createdAt":  1798635985589
+                                                                        }
+                                                                    ]
+                                                     },
+                                            "progress":  "1/5"
+                                        },
+                      "bunnySettled":  {
+                                           "shy":  "0.000",
+                                           "squished":  false,
+                                           "opacity":  "1",
+                                           "particles":  0,
+                                           "label":  "害羞小兔",
+                                           "count":  "5"
+                                       },
+                      "bunnyReset":  {
+                                         "petId":  "diy-mya5fcmt-grs9",
+                                         "label":  "害羞小兔",
+                                         "meter":  "Shyness",
+                                         "count":  "0",
+                                         "prompt":  "Eep... p-please be gentle with me.",
+                                         "shy":  "0.000",
+                                         "progress":  "1/5",
+                                         "diamonds":  [
+                                                          "1",
+                                                          "1"
+                                                      ]
+                                     },
+                      "afterReload":  {
+                                          "save":  {
+                                                       "diamonds":  1,
+                                                       "burstProgress":  1,
+                                                       "totalBursts":  6,
+                                                       "owned":  {
+                                                                     "galaxy-cat":  1,
+                                                                     "berry-jelly":  1,
+                                                                     "lavender-bun":  1,
+                                                                     "prism-pudding":  2
+                                                                 },
+                                                       "drawnTotal":  5,
+                                                       "custom":  [
+                                                                      {
+                                                                          "id":  "diy-mya5fcmt-grs9",
+                                                                          "name":  "害羞小兔",
+                                                                          "species":  "bunny",
+                                                                          "palette":  "grape",
+                                                                          "personality":  "shy",
+                                                                          "size":  "large",
+                                                                          "rarity":  "diy",
+                                                                          "createdAt":  1798635985589
+                                                                      }
+                                                                  ]
+                                                   },
+                                          "wallet":  [
+                                                         "1",
+                                                         "1"
+                                                     ],
+                                          "progress":  "1/5",
+                                          "chips":  [
+                                                        "🍓Classic Jelly",
+                                                        "🍮Berry Jelly",
+                                                        "🐰Lavender Bun",
+                                                        "🐱Galaxy Cat",
+                                                        "🍮Prism Pudding",
+                                                        "🐰害羞小兔"
+                                                    ],
+                                          "savedCount":  "1 / 12",
+                                          "savedNames":  [
+                                                             "害羞小兔"
+                                                         ],
+                                          "badge":  "4/14",
+                                          "activeLabel":  "Strawberry jelly",
+                                          "activePet":  "classic",
+                                          "dexOwned":  4
+                                      },
+                      "afterDelete":  {
+                                          "custom":  0,
+                                          "count":  "0 / 12",
+                                          "chips":  [
+                                                        "🍓Classic Jelly",
+                                                        "🍮Berry Jelly",
+                                                        "🐰Lavender Bun",
+                                                        "🐱Galaxy Cat",
+                                                        "🍮Prism Pudding"
+                                                    ],
+                                          "empty":  "还没有 DIY 捏捏。上面选好外形、性格和大小，点「保存我的捏捏」把它带回家吧！"
+                                      },
+                      "mobile":  {
+                                     "play":  {
+                                                  "tab":  "play",
+                                                  "scrollW":  390,
+                                                  "vw":  390,
+                                                  "visible":  true
+                                              },
+                                     "diy":  {
+                                                 "tab":  "diy",
+                                                 "scrollW":  390,
+                                                 "vw":  390,
+                                                 "visible":  true
+                                             },
+                                     "gacha":  {
+                                                   "tab":  "gacha",
+                                                   "scrollW":  390,
+                                                   "vw":  390,
+                                                   "visible":  true
+                                               },
+                                     "collection":  {
+                                                        "tab":  "collection",
+                                                        "scrollW":  390,
+                                                        "vw":  390,
+                                                        "visible":  true
+                                                    }
+                                 }
+                  },
+    "runtimeErrors":  [
+
+                      ]
+}
